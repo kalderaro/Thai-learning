@@ -1,7 +1,20 @@
 // Keeps a copy of the site on the phone so it opens without internet.
 // Change VERSION whenever the site changes, so phones pick up the new copy.
-const VERSION = "thai-2026-12-19-c";
+const VERSION = "thai-2026-12-19-d";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png",
+  "./img/dest/bangkok.webp",
+  "./img/dest/chiang-mai.webp",
+  "./img/dest/hero-bg.webp",
+  "./img/dest/khao-lak.webp",
+  "./img/dest/koh-lanta.webp",
+  "./img/dest/koh-phangan.webp",
+  "./img/dest/koh-phi-phi.webp",
+  "./img/dest/koh-samui.webp",
+  "./img/dest/koh-tao.webp",
+  "./img/dest/krabi.webp",
+  "./img/dest/pai.webp",
+  "./img/dest/pattaya.webp",
+  "./img/dest/phuket.webp",
   "./img/seven/air-x.webp",
   "./img/seven/ais-traveller-sim.webp",
   "./img/seven/all-cafe-thai-milk-tea.webp",
