@@ -1,295 +1,252 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Thai Master - Lior 2026</title>
-<style>:root{--primary:#1a2a6c;--accent:#fdbb2d;--bg:#f8f9fa}*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}body{background:var(--bg);color:#333;line-height:1.6}.nav-bar{display:flex;justify-content:space-between;align-items:center;padding:15px;background:var(--primary);color:white;position:sticky;top:0;z-index:1000;box-shadow:0 4px 10px #0003;gap:10px}.nav-btn{background:#ffffff33;border:0;color:white;padding:10px 15px;border-radius:10px;cursor:pointer;font-weight:bold;white-space:nowrap}.container{max-width:600px;margin:0 auto;padding:15px}.screen{display:none;animation:fadeIn .3s}.screen.active{display:block}@keyframes fadeIn{from{opacity:0}to{opacity:1}}.btn-main{background:var(--primary);color:white;border:0;padding:18px;border-radius:15px;font-size:18px;font-weight:bold;cursor:pointer;width:100%;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 12px #0002}.btn-main:disabled{opacity:.55;cursor:not-allowed}.search-box{width:100%;padding:15px;border-radius:12px;border:2px solid #ddd;margin-bottom:15px;font-size:16px;outline:0}.search-box:focus{border-color:var(--primary)}.card{background:#fff;border:1px solid #eee;padding:14px;border-radius:12px;margin-bottom:10px;box-shadow:0 2px 8px #0000000f}.word-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}.num-badge{background:var(--accent);color:var(--primary);padding:4px 10px;border-radius:999px;font-weight:900;font-size:14px;white-space:nowrap;direction:ltr}.sub-title{margin:18px 0 10px;padding:10px 12px;border-radius:12px;background:#eef2ff;color:var(--primary);font-weight:900;border:1px solid #dfe5ff}.accordion{background:white;border-radius:12px;margin-bottom:10px;border:1px solid #eee;overflow:hidden}.acc-header{padding:18px;font-weight:bold;background:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;user-select:none}.acc-content{padding:18px;display:none;background:#fdfdfd;border-top:1px solid #eee}.acc-content.open{display:block}.acc-arrow{font-weight:900}.item-card{background:#fff;border:1px solid #eee;padding:14px;border-radius:12px;margin-bottom:10px;box-shadow:0 2px 8px #0000000f}.item-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:900}.item-name{direction:ltr;text-align:left;flex:1}.item-desc{margin-top:6px;color:#444}.price-tag{background:#eee;padding:2px 8px;border-radius:6px;font-size:13px;color:var(--primary);font-weight:bold;white-space:nowrap;direction:ltr}.quiz-option{background:white;border:2px solid #ddd;border-radius:12px;padding:18px;font-size:18px;margin-bottom:10px;cursor:pointer;text-align:center;font-weight:bold;user-select:none}.correct{border-color:#27ae60;background:#d4edda}.wrong{border-color:#e74c3c;background:#f8d7da}.muted{color:#6b7280;font-size:13px}.quiz-mode-badge{display:inline-block;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:900;margin-bottom:10px;background:#eef2ff;color:var(--primary)}.wrong-bank-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;margin-bottom:12px}.small-pill{background:#fff3cd;color:#7a5a00;border:1px solid #f1d58a;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:900;white-space:nowrap}.guide-list{padding-right:18px}.guide-list li{margin-bottom:8px}</style></head>
-<body><div class="nav-bar"><button class="nav-btn" onclick="goBack()">🔙 חזור</button><span style="font-weight:900">THAI MASTER 2026</span><button class="nav-btn" onclick="goHome()">🏠 בית</button></div>
-<div class="container"><div id="mainMenu" class="screen active"><div style="text-align:center;padding:20px 0"><h1>🇹🇭 Lior Kalderaro</h1><p>המדריך המלא לתאילנד ועבודה שוטפת</p></div><input class="search-box" id="mainSearch" placeholder="🔍 חיפוש מהיר של מילה..." oninput="searchWord(this.value)" autocomplete="off"/><div id="searchResults" style="margin-bottom:15px"></div><button class="btn-main" onclick="loadLearnMenu()">📚 לימוד לפי נושאים</button><button class="btn-main" style="background:var(--accent);color:var(--primary)" onclick="startQuiz('all')">🎯 מבחן רנדומלי</button><button id="wrongPracticeBtn" class="btn-main" style="background:#e67e22" onclick="startWrongAnswersQuiz()">🧠 תרגול טעויות (0)</button><div class="wrong-bank-row"><div class="muted">המילים שטעית בהן יישמרו אוטומטית לתרגול חוזר</div><div id="wrongBankInfo" class="small-pill">0 מילים במאגר</div></div><button class="btn-main" style="background:#27ae60" onclick="showScreen('guideMenu')">📍 מדריך יעדים מפורט</button><button class="btn-main" style="background:#e67e22" onclick="showScreen('sevenMenu')">🏪 המלצות סבן אילבן</button><button class="btn-main" style="background:#bdc3c7;color:#2c3e50" onclick="showScreen('statsScreen')">📊 סטטיסטיקות</button></div>
-<div id="sevenMenu" class="screen"><div style="text-align:center;margin-bottom:20px"><h2>🏪 המלצות סבן אילבן</h2><div class="muted">מוצרים באנגלית + הסבר בעברית</div></div><div class="accordion"><div class="acc-header" onclick="toggleAcc(this)">🍰 קינוחים ומתוקים <span class="acc-arrow">▼</span></div><div class="acc-content" id="711_sweets"></div></div><div class="accordion"><div class="acc-header" onclick="toggleAcc(this)">💄 קוסמטיקה וטיפוח <span class="acc-arrow">▼</span></div><div class="acc-content" id="711_beauty"></div></div><div class="accordion"><div class="acc-header" onclick="toggleAcc(this)">🌶️ חטיפים ומאכלים חריפים <span class="acc-arrow">▼</span></div><div class="acc-content" id="711_spicy"></div></div><div class="accordion"><div class="acc-header" onclick="toggleAcc(this)">🧀 מאכלים מגוונים <span class="acc-arrow">▼</span></div><div class="acc-content" id="711_meals"></div></div><div class="accordion"><div class="acc-header" onclick="toggleAcc(this)">🥤 משקאות מומלצים <span class="acc-arrow">▼</span></div><div class="acc-content" id="711_drinks"></div></div></div>
-<div id="guideMenu" class="screen"><div class="btn-main" style="background:#3498db" onclick="openDest('phuket')">🏝️ פוקט (Phuket)</div><div class="btn-main" style="background:#1abc9c" onclick="openDest('krabi')">🛶 קראבי & קו לנטה (Krabi & Koh Lanta)</div><div class="btn-main" style="background:#9b59b6" onclick="openDest('samui')">🥥 קוסמוי (Koh Samui)</div><div class="btn-main" style="background:#34495e" onclick="openDest('bangkok')">🏙️ בנגקוק (Bangkok)</div></div>
-<div id="destDetail" class="screen"><div style="background:white;padding:15px;border-radius:15px;margin-bottom:12px"><h1 id="destTitle"></h1><div id="destSubtitle" class="muted" style="margin-top:6px"></div></div><div id="destSections"></div></div>
-<div id="learnMenu" class="screen"><div id="categoryList"></div></div><div id="quizScreen" class="screen"><div id="quizModeBadge" class="quiz-mode-badge">מצב: מבחן רגיל</div><div id="quizProgress" style="text-align:center;margin-bottom:15px;font-weight:bold"></div><div style="background:white;padding:30px;border-radius:20px;text-align:center;margin-bottom:20px"><h1 id="qThai" style="color:var(--primary);font-size:42px;direction:ltr"></h1></div><div id="quizOptions"></div><button id="nextQuizBtn" class="btn-main" style="display:none;background:#27ae60" onclick="nextQuestion()">המשך ⮕</button></div>
-<div id="statsScreen" class="screen"><div style="background:white;padding:30px;border-radius:15px;text-align:center"><p>שאלות שענית: <strong id="statTotal">0</strong></p><p>דיוק: <strong id="statPercent">0%</strong></p><p>מילים במאגר טעויות: <strong id="statWrongCount">0</strong></p></div><button class="btn-main" style="margin-top:20px;background:#e74c3c" onclick="resetStats()">🗑️ איפוס נתונים</button><button class="btn-main" style="margin-top:12px;background:#c0392b" onclick="resetWrongBank()">🧠 איפוס מאגר טעויות</button></div></div>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thai Master - Lior 2026</title>
+<meta name="claude:search" content="אפליקציית לימוד תאית לטיול: ביטויים מחולקים לחמש קטגוריות עם תעתיק לטיני, תרגום לעברית והגייה מנוקדת. יש ביטוי יומי, חיפוש, מבחן בשני הכיוונים, תרגול טעויות, מדריך יעדים והמלצות סבן אילבן.">
+<meta name="theme-color" content="#1a2a6c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--pron:#0C447C;--pri:#1a2a6c;--acc:#fdbb2d;--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--soft:#5d6677;--line:#e3e7f0;--ok:#1e9e5a;--bad:#d64545;--hi:#eef2ff}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1424;--card:#172038;--ink:#eef1f8;--soft:#a3acc2;--line:#28324f;--hi:#1f2a4d;--pron:#85B7EB}}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--pri);color:#fff;box-shadow:0 3px 10px #0003}
+.nav b{font-weight:900;letter-spacing:.5px}
+.nb{background:#ffffff26;border:0;color:#fff;border-radius:12px;padding:10px 14px;min-height:44px;font-weight:700;cursor:pointer}
+.wrap{max-width:620px;margin:0 auto;padding:14px 14px 40px}
+.screen{display:none}.screen.on{display:block}
+h1{font-size:30px;line-height:1.1}h2{font-size:22px;margin:4px 0 12px}
+.muted{color:var(--soft);font-size:14px}
+.hero{text-align:center;padding:10px 0 16px}.hero p{color:var(--soft)}
+.search{width:100%;font-size:16px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);outline:0;margin-bottom:10px}
+.search:focus{border-color:var(--pri)}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:16px;padding:14px;margin-bottom:10px;font-size:19px;font-weight:800;cursor:pointer;background:var(--pri);color:#fff;box-shadow:0 4px 12px #0002}
+.big.y{background:var(--acc);color:#1a2a6c}.big.o{background:#e67e22}.big.g{background:#1e9e5a}.big.s{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.big:disabled{opacity:.5;cursor:not-allowed}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row2 .big{margin:0}
+.sec{margin:18px 0 8px;font-weight:900;color:var(--soft);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:9px}
+.card .t{direction:ltr;text-align:left;font-weight:800;font-size:18px}
+.card .h{margin-top:2px}.card .p{color:var(--pron);font-weight:600}.card .n{font-size:14px;color:#a86400;margin-top:2px}
+.chk{display:inline-block;font-size:12px;font-weight:800;background:#fff3cd;color:#7a5a00;border-radius:999px;padding:1px 8px;margin-inline-start:6px;vertical-align:middle}
+.cat{display:flex;justify-content:space-between;align-items:center}.cat span.c{font-size:15px;opacity:.85;font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px}
+.seg button{border:0;background:none;border-radius:10px;padding:10px 4px;min-height:44px;font-weight:700;font-size:15px;cursor:pointer}
+.seg button.on{background:var(--pri);color:#fff}
+.star{position:absolute;top:6px;left:6px;width:48px;height:48px;border:0;background:none;font-size:30px;line-height:1;color:#6a3fa0;cursor:pointer;border-radius:12px}
+@media (prefers-color-scheme:dark){.star{color:#c7a8ff}}
+.qbox{position:relative;padding:30px 64px 24px!important;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 16px;text-align:center;margin-bottom:14px}
+.qbox .q{font-size:28px;font-weight:900;line-height:1.25}.qbox .q.lt{direction:ltr}
+.opt{display:block;width:100%;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:15px;min-height:56px;margin-bottom:9px;font-size:18px;font-weight:700;cursor:pointer;text-align:center}
+.opt.lt{direction:ltr}.opt.right{border-color:var(--ok);background:#d9f3e5;color:#0f5132}.opt.wrong{border-color:var(--bad);background:#f9dcdc;color:#7a1f1f}
+.fb{border-radius:14px;padding:13px 14px;margin:4px 0 10px;background:var(--hi);border:1px solid var(--line)}
+.fb .t{direction:ltr;text-align:left;font-weight:800}
+.prog{display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px}.badge{background:var(--hi);color:var(--pri);border-radius:999px;padding:3px 10px;font-size:14px}
+@media (prefers-color-scheme:dark){.badge{color:#c9d3ff}.opt.right{background:#123d28;color:#bff0d3}.opt.wrong{background:#43181a;color:#ffd0d0}}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:9px;overflow:hidden}
+.acc summary{padding:16px;font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;min-height:52px}
+.acc summary::after{content:"▼";font-size:13px}.acc[open] summary::after{content:"▲"}
+.acc .in{padding:0 14px 14px}
+.item{border-top:1px solid var(--line);padding:10px 0}.item:first-child{border-top:0}
+.item .hd{display:flex;justify-content:space-between;gap:10px;font-weight:800}.item .nm{direction:ltr;text-align:left}
+.price{background:var(--hi);color:var(--pri);border-radius:8px;padding:1px 8px;font-size:14px;white-space:nowrap;direction:ltr}
+.guide{padding-right:18px}.guide li{margin-bottom:6px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 6px;text-align:center}.stat b{display:block;font-size:26px;color:var(--pri)}
+@media (prefers-color-scheme:dark){.stat b{color:var(--acc)}}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:20px;z-index:50}.modal.on{display:flex}
+.modal div{background:var(--card);border-radius:18px;padding:20px;max-width:380px;width:100%}.modal p{margin-bottom:14px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="nav"><button class="nb" id="backBtn" type="button">חזור</button><b>THAI MASTER 2026</b><button class="nb" id="homeBtn" type="button">בית</button></div>
+<div class="wrap">
+
+<section id="home" class="screen on">
+  <div class="hero"><h1>🇹🇭 Lior Kalderaro</h1><p>ביטויים שימושיים לטיול בתאילנד</p></div>
+  <input class="search" id="search" type="search" placeholder="חיפוש מילה – בעברית או בתעתיק" autocomplete="off">
+  <div id="results"></div>
+  <button class="big" type="button" data-go="learn">📚 לימוד לפי קטגוריות</button>
+  <div class="row2">
+    <button class="big y" type="button" data-go="quizSetup">🎯 מבחן</button>
+    <button class="big o" type="button" id="wrongBtn">🧠 טעויות (0)</button>
+  </div>
+  <button class="big" type="button" id="studyBtn" style="background:#6a3fa0;margin-top:10px">⭐ שינון (0)</button>
+  <div class="sec">טיול</div>
+  <div class="row2">
+    <button class="big g" type="button" data-go="guide">📍 מדריך יעדים</button>
+    <button class="big o" type="button" data-go="seven" style="background:#2e7d6b">🏪 סבן אילבן</button>
+  </div>
+  <button class="big s" type="button" data-go="stats" style="margin-top:10px">📊 סטטיסטיקות</button>
+</section>
+
+<section id="learn" class="screen"><h2>בחר קטגוריה</h2><div id="catList"></div></section>
+
+<section id="words" class="screen">
+  <h2 id="wordsTitle"></h2>
+  <button class="big y" type="button" id="catQuizBtn">🎯 מבחן על הקטגוריה הזו</button>
+  <div id="wordList"></div>
+</section>
+
+<section id="quizSetup" class="screen">
+  <h2>מבחן</h2>
+  <div class="muted" style="margin-bottom:6px">כיוון השאלה:</div>
+  <div class="seg" id="dirSeg">
+    <button type="button" data-d="t2h" class="on">תעתיק ← עברית</button>
+    <button type="button" data-d="h2t">עברית ← תעתיק</button>
+    <button type="button" data-d="mix">מעורב</button>
+  </div>
+  <div class="muted" style="margin-bottom:6px">על מה:</div>
+  <div id="scopeList"></div>
+</section>
+
+<section id="quiz" class="screen">
+  <div class="prog"><span class="badge" id="qMode"></span><span id="qProg"></span></div>
+  <div class="qbox"><button type="button" id="starBtn" class="star" aria-label="שינון"></button><div class="q" id="qText"></div></div>
+  <div id="qOpts"></div>
+  <div id="qFb"></div>
+  <button class="big g" type="button" id="nextBtn" style="display:none">המשך</button>
+</section>
+
+<section id="guide" class="screen">
+  <h2>מדריך יעדים</h2>
+  <button class="big" type="button" data-dest="phuket" style="background:#3498db">🏝️ פוקט (Phuket)</button>
+  <button class="big" type="button" data-dest="krabi" style="background:#1abc9c">🛶 קראבי וקו לנטה (Krabi & Koh Lanta)</button>
+  <button class="big" type="button" data-dest="samui" style="background:#8e44ad">🥥 קוסמוי (Koh Samui)</button>
+  <button class="big" type="button" data-dest="bangkok" style="background:#34495e">🏙️ בנגקוק (Bangkok)</button>
+</section>
+
+<section id="dest" class="screen"><div class="card"><h2 id="destTitle" style="margin:0"></h2><div class="muted" id="destSub"></div></div><div id="destSecs"></div></section>
+
+<section id="seven" class="screen"><h2>🏪 המלצות סבן אילבן</h2><p class="muted" style="margin-bottom:10px">שמות המוצרים באנגלית, עם הסבר בעברית. המחירים משוערים.</p><div id="sevenList"></div></section>
+
+<section id="stats" class="screen">
+  <h2>סטטיסטיקות</h2>
+  <div class="stat"><div><b id="sTotal">0</b>שאלות</div><div><b id="sPct">0%</b>דיוק</div><div><b id="sWrong">0</b>בטעויות</div></div>
+  <button class="big" type="button" id="resetStats" style="background:#d64545">איפוס סטטיסטיקות</button>
+  <button class="big" type="button" id="resetWrong" style="background:#a83232">איפוס מאגר הטעויות</button>
+  <p class="muted" style="text-align:center;margin-top:8px">כל הנתונים נשמרים רק בטלפון שלך.</p>
+</section>
+</div>
+
+<div class="modal" id="modal"><div><p id="mText"></p><div class="row2"><button class="big" type="button" id="mYes" style="background:#d64545">כן</button><button class="big s" type="button" id="mNo">ביטול</button></div></div></div>
+
 <script>
-const vocab={
-  "hr":{
-    "name":"קליטת עובדים בנתב״ג",
-    "icon":"✈️",
-    "words":[
-      {"thai":"Sawatdee khrap, khun maa jaak Muang Thai chai mai?","hebrew":"היי, אתה מגיע מתאילנד?","pron":"סָאוָּאדִי כְּרָאפּ, קוּן מָא גָ'אק מוּאַנְג תָּאי צַ'אי מַאי?","sub":""},
-      {"thai":"Yin dee tawn rup suu Prathet Israel","hebrew":"ברוכים הבאים לישראל","pron":"יִין דִי טוֹן רַאפּ סוּ פְּרָאתֶט יִשְׂרָאֵל כְּרָאפּ","sub":""},
-      {"thai":"Sabai dee mai?","hebrew":"מה נשמע? / מה שלומך?","pron":"סַבַּאי דִי מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Gin khao reu yang?","hebrew":"אכלת משהו? (סלנג למה נשמע)","pron":"גִּין כָּאוּ רֶאוּ יַאנְג כְּרָאפּ?","sub":""},
-      {"thai":"Khor doo bat noi khrap","hebrew":"תראה לי את התג שלך","pron":"כּוֹ דוּ בַּאט נוֹי כְּרָאפּ","sub":""},
-      {"thai":"Ao passport awk maa duay khrap","hebrew":"תוציא דרכון בבקשה","pron":"אָאוּ פָּאס-פּוֹרְט אוֹק מָא דּוּאַי כְּרָאפּ","sub":""},
-      {"thai":"Phom chue Lior, phom pen phoo-jat-kaan HR","hebrew":"שמי ליאור ואני מנהל כוח אדם","pron":"פּוֹם שׁוּ לִיאוֹר, פּוֹם פֶּן פּוּ-גַ'אט-קָאן HR כְּרָאפּ","sub":""},
-      {"thai":"Yin dee thee dai roo-jak took-khon khrap","hebrew":"נעים להכיר אתכם","pron":"יִין דִי תִּי דַאי רוּ-גָ'אק תּוּק-קוֹן כְּרָאפּ","sub":""},
-      {"thai":"Dern dtam phom maa khrap","hebrew":"בואו אחריי","pron":"דֶרְן דְטָאם פּוֹם מָא כְּרָאפּ","sub":""},
-      {"thai":"Hong-nam yuu thee-nee khrap","hebrew":"יש כאן שירותים","pron":"הוֹנְג-נָאם יוּ תִּי-נִי כְּרָאפּ","sub":""},
-      {"thai":"Thee-nee mee thee laek ngern khrap","hebrew":"יש כאן צ'אנג' / המרת כסף","pron":"תִּי-נִי מִי תִּי לֶק נְגֶרְן כְּרָאפּ","sub":""},
-      {"thai":"Rao rhor took-khon maa khrob khrap","hebrew":"אנחנו מחכים שכולם יגיעו","pron":"רָאוֹ רוֹ תּוּק-קוֹן מָא כְּרוֹב כְּרָאפּ","sub":""},
-      {"thai":"Tawn-nee pai poet banchi khrap","hebrew":"עכשיו הולכים לעשות חשבון בנק","pron":"טוֹן-נִי פָּאי פֶּרְד בַּאנְ-צִ'י כְּרָאפּ","sub":""},
-      {"thai":"Tawn-nee pai tham SIM Israel khrap","hebrew":"עכשיו הולכים לעשות סים ישראלי","pron":"טוֹן-נִי פָּאי תַּאם סִים יִשְׂרָאֵל כְּרָאפּ","sub":""},
-      {"thai":"Tawn-nee pai tham pra-kan sook-kha-phap khrap","hebrew":"עכשיו הולכים לעשות ביטוח רפואי","pron":"טוֹן-נִי פָּאי תַּאם פְּרָא-קַאן סוּק-כָּה-פָאפּ כְּרָאפּ","sub":""},
-      {"thai":"Nang thee-nee khrap","hebrew":"שב פה","pron":"נָאנְג תִּי-נִי כְּרָאפּ","sub":""},
-      {"thai":"Ao ek-ka-san gaan-phaet lae passport awk maa khrap","hebrew":"תוציא מסמכים רפואיים ודרכון","pron":"אָאוּ אֵק-קָא-סָאן גָאן-פֶּט לֶה פָּאס-פּוֹרְט אוֹק מָא כְּרָאפּ","sub":""},
-      {"thai":"Soop boo-ree thee-noon dai khrap","hebrew":"אתם יכולים לעשן שם","pron":"סוּפּ בּוּ-רִי תִּי-נוּן דָאי כְּרָאפּ","sub":""},
-      {"thai":"Phom dtong tai roop ek-ka-san khrap","hebrew":"אני צריך לצלם את המסמכים","pron":"פּוֹם דְטָנְג תָּאי רוּפּ אֵק-קָא-סָאן כְּרָאפּ","sub":""},
-      {"thai":"Set laew, khuen rot bus pai thee-phak khrap","hebrew":"כשנסיים, תעלו על האוטובוס למגורים","pron":"סֶט לֵאוּ, כְּטִין רוֹט-בַּאס פָּאי תִּי-פַּאק כְּרָאפּ","sub":""},
-      {"thai":"Phrung-nee mee ob-rom khwam-bplot-phai khrap","hebrew":"מחר יש הדרכת בטיחות","pron":"פְּרוּנְג-נִי מִי אוֹבּ-רוֹם כְּוָואם-פְּלוֹט-פַאי כְּרָאפּ","sub":""},
-      {"thai":"An-nee khon-khap rot khong khun khrap","hebrew":"זה הנהג שלכם","pron":"אָן-נִי קוֹן-כַּאפּ רוֹט כּוֹנְג קוּן כְּרָאפּ","sub":""},
-      {"thai":"Mee khrai mai sabai mai khrap?","hebrew":"מישהו מרגיש לא טוב? / מישהו חולה?","pron":"מִי קְרַאי מַאי סַבַּאי מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Took-khon mee kra-pao khrob mai khrap?","hebrew":"לכולם יש את כל המזוודות?","pron":"תּוּק-קוֹן מִי קְרָה-פָּאוּ כְּרוֹב מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Khrai set thee-nee, maa gap phom khrap","hebrew":"מי שסיים פה, בא איתי","pron":"קְרַאי סֶט תִּי-נִי, מָא גָאפּ פּוֹם כְּרָאפּ","sub":""},
-      {"thai":"Mai tong huang, took-yaang riap-roy khrap","hebrew":"אל תדאגו, הכל בסדר","pron":"מַאי טוֹנְג הוּאַנְג, תּוּק-יָאנְג רִיאַפּ-רוֹי כְּרָאפּ","sub":""}
-    ]
-  },
-  "talk":{
-    "name":"שיח, נימוסים וסלנג",
-    "icon":"💬",
-    "words":[
-      {"thai":"Sabai dee mai?","hebrew":"מה שלומך?","pron":"סַבַּאי דִי מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Gin khao reu yang?","hebrew":"אכלת כבר? (ברכת שלום יומיומית)","pron":"גִּין כָּאוּ רֶאוּ יַאנְג כְּרָאפּ?","sub":""},
-      {"thai":"Gin khao laew khrap, khop khun khrap","hebrew":"כבר אכלנו עכשיו, תודה","pron":"גִּין כָּאוּ לֵאוּ כְּרָאפּ, כּוֹפּ קוּן כְּרָאפּ","sub":""},
-      {"thai":"Sawasdee torn chao","hebrew":"בוקר טוב","pron":"סָאוָּאדִי טוֹן צָ'אוֹ כְּרָאפּ","sub":""},
-      {"thai":"Fan dee na","hebrew":"לילה טוב / חלומות טובים","pron":"פַאן דִי נָה כְּרָאפּ","sub":""},
-      {"thai":"Khop khun maak","hebrew":"תודה רבה","pron":"כּוֹפּ קוּן מָאק כְּרָאפּ","sub":""},
-      {"thai":"Khun jai-dee maak, khop khun na khrap","hebrew":"את מאוד נחמדה, תודה על היחס","pron":"קוּן גַ'אי-דִי מָאק, כּוֹפּ קוּן נָה כְּרָאפּ","sub":""},
-      {"thai":"Khop khun maak, khor hai suk-kha-phap dee","hebrew":"מאחל לך בריאות וכל טוב (תודה רבה)","pron":"כּוֹפּ קוּן מָאק, כּוֹ הָאי סוּק-כָּה-פָאפּ דִי כְּרָאפּ","sub":""},
-      {"thai":"Yin dee","hebrew":"בבקשה / זה העונג שלי","pron":"יִין דִי כְּרָאפּ","sub":""},
-      {"thai":"Khor thot","hebrew":"סליחה / מצטער","pron":"כּוֹ-תּוֹט כְּרָאפּ","sub":""},
-      {"thai":"Mai pen rai","hebrew":"לא נורא / הכל בסדר","pron":"מַאי פֶּן רַאי","sub":""},
-      {"thai":"Chok dee","hebrew":"בהצלחה!","pron":"צ'וֹק דִי כְּרָאפּ","sub":""},
-      {"thai":"Juer gan","hebrew":"נתראה","pron":"גֶ'ר קָאן כְּרָאפּ","sub":""},
-      {"thai":"Khun chue arai?","hebrew":"איך קוראים לך?","pron":"קוּן שׁוּ אָרָאי?","sub":""},
-      {"thai":"Phom chue Lior","hebrew":"שמי ליאור","pron":"פּוֹם שׁוּ לִיאוֹר כְּרָאפּ","sub":""},
-      {"thai":"Yin dee thee dai roo-jak","hebrew":"נעים להכיר אותך","pron":"יִין דִי תִּי דַאי רוּ-גָ'אק כְּרָאפּ","sub":""},
-      {"thai":"Yin dee thee dai roo-jak took-khon","hebrew":"נעים להכיר את כולכם","pron":"יִין דִי תִּי דַאי רוּ-גָ'אק תּוּק-קוֹן כְּרָאפּ","sub":""},
-      {"thai":"Phom maa jaak Israel","hebrew":"אני מישראל","pron":"פּוֹם מָא גָ'אק יִשְׂרָאֵל כְּרָאפּ","sub":""},
-      {"thai":"Khun maa jaak nai? / jaak jang-wat arai?","hebrew":"מאיפה אתה? (מאיזה מחוז/מדינה)","pron":"קוּן מָא גָ'אק נַאי? / גָ'אק גָ'אנְג-וַוּט אָרָאי כְּרָאפּ?","sub":""},
-      {"thai":"Nee phan-ra-ya khong phom","hebrew":"זו אשתי","pron":"נִי פַאן-רָה-יָה כּוֹנְג פּוֹם כְּרָאפּ","sub":""},
-      {"thai":"Khun dtaeng-ngaan laew reu yang?","hebrew":"אתה נשוי? / את נשואה?","pron":"קוּן דְטֶנְג-נְגָאן לֵאוּ רֶאוּ יַאנְג כְּרָאפּ?","sub":""},
-      {"thai":"Phut pa-sa Ang-krit dai mai?","hebrew":"אתה יודע אנגלית?","pron":"פּוּט פָּא-סָה אַנְג-קְרִיט דָאי מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Phom phood pha-sa Thai dai nid-noi","hebrew":"אני מדבר תאילנדית מעט","pron":"פּוֹם פּוּד פָא-סָא תַּאי דָאי נִיד-נוֹי כְּרָאפּ","sub":""},
-      {"thai":"Phom mai khoey khao jai","hebrew":"אני לא מבין כל כך טוב","pron":"פּוֹם מַאי כּוֹי כָּאוּ גָ'אי כְּרָאפּ","sub":""},
-      {"thai":"Rhor baep-nueng, phom bplae nai mue-thue hai","hebrew":"רגע, אני אתרגם לך בטלפון","pron":"רוֹ בֶּאבּ-נִינְג, פּוֹם בְּלֶה נַאי מִיר-תִיר הָאי כְּרָאפּ","sub":""},
-      {"thai":"Khor WhatsApp khong khun noi","hebrew":"תן לי את הווטסאפ שלך","pron":"כּוֹ WhatsApp כּוֹנְג קוּן נוֹי כְּרָאפּ","sub":""},
-      {"thai":"Pim WhatsApp maa na, phom phood Thai nid-noi","hebrew":"תכתוב לי בווטסאפ הודעה, אני מדבר מעט תאילנדית","pron":"פִּים WhatsApp מָא נָה, פּוֹם פּוּד תַּאי נִיד-נוֹי כְּרָאפּ","sub":""},
-      {"thai":"Fang noi","hebrew":"תקשיב רגע","pron":"פָאנְג נוֹי כְּרָאפּ","sub":""},
-      {"thai":"Dtaw maa","hebrew":"תיכף אשוב / כבר חוזר","pron":"דְטֵאַוּ מָא כְּרָאפּ","sub":""},
-      {"thai":"Deaw phom glap maa thee-lang","hebrew":"אני אחזור יותר מאוחר","pron":"דְיָאוּ פּוֹם גְלָאפּ מָא תִּי-לַאנְג כְּרָאפּ","sub":""},
-      {"thai":"Jai yen yen","hebrew":"תירגע / קח באיזי","pron":"גַ'אי יֶן יֶן כְּרָאפּ","sub":""},
-      {"thai":"Tham arai?","hebrew":"מה אתה עושה?","pron":"תַ'אם אָרָאי?","sub":""},
-      {"thai":"Phom phut len","hebrew":"אני סתם צוחק","pron":"פּוֹם פּוּט לֶן כְּרָאפּ","sub":""},
-      {"thai":"Khor khit doo gon","hebrew":"בסדר, אני אחשוב על זה","pron":"כּוֹ קִית דוּ גוֹן כְּרָאפּ","sub":""},
-      {"thai":"Phom maa thiao Muang Thai took pee","hebrew":"כל שנה אני מגיע לביקור בתאילנד","pron":"פּוֹם מָא תִּיאַוּ מוּאַנְג תָּאי תּוּק פִּי כְּרָאפּ","sub":""},
-      {"thai":"Phom chop Muang Thai maak","hebrew":"אני מאוד אוהב את תאילנד","pron":"פּוֹם צ'וֹפּ מוּאַנְג תָּאי מָאק כְּרָאפּ","sub":""},
-      {"thai":"Khwam-fan khong phom khue yaak yuu Muang Thai","hebrew":"חלום שלי לגור בתאילנד","pron":"כְּוָואם-פַאן כּוֹנְג פּוֹם כִּיר יָאק יוּ מוּאַנְג תָּאי כְּרָאפּ","sub":""},
-      {"thai":"Phom maa phak-phon sip wan","hebrew":"באתי לחופשה של 10 ימים","pron":"פּוֹם מָא פַּאק-פּוֹן סִּיפּ וַואן כְּרָאפּ","sub":""},
-      {"thai":"Wan-nee","hebrew":"היום","pron":"וַואן-נִי","sub":""},
-      {"thai":"Phrung-nee","hebrew":"מחר","pron":"פְּרוּנְג-נִי","sub":""},
-      {"thai":"Khun geng maak","hebrew":"אתה מקצוען / תותח","pron":"קוּן קֶנְג מָאק כְּרָאפּ","sub":""},
-      {"thai":"Chai mai? / Cha?","hebrew":"נכון?","pron":"צַ'אי מַאי? / צַ'ה?","sub":""},
-      {"thai":"Jing ror? / Jing di?!","hebrew":"באמת? / ברצינות?! / אשכרה?!","pron":"גִ'ינְג רוֹ? / גִ'ינְג דִי?!","sub":""},
-      {"thai":"Gor-dai","hebrew":"אוקיי, זורם / מתאים","pron":"קוֹ-דָאי","sub":""},
-      {"thai":"A-rai-wa?","hebrew":"מה נסגר? / מה הקטע?","pron":"אָ-רַאי-וָּה?","sub":""},
-      {"thai":"Tua-taay! / Mai-wai-laew!","hebrew":"יא אללה! / נמאס לי!","pron":"טוּאַה-תָאי! / מָאי-וָּאי-לֶ-אוּ!","sub":""}
-    ]
-  },
-  "food":{
-    "name":"אוכל ושתיה",
-    "icon":"🍜",
-    "words":[
-      {"thai":"Mee thee sam-rap song khon mai?","hebrew":"יש לכם מקום ל-2 אנשים?","pron":"מִי תִּי סַאם-רַאפּ סוֹנְג קוֹן מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Phom jong thee sam-rap song khon wai laew","hebrew":"יש לי הזמנה מראש ל-2 אנשים","pron":"פּוֹם ג'וֹנְג תִּי סַאם-רַאפּ סוֹנְג קוֹן וָאי לֵאוּ כְּרָאפּ","sub":""},
-      {"thai":"Nang thee-nee dai mai?","hebrew":"אפשר לשבת כאן?","pron":"נָאנְג תִּי-נִי דָאי מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Phom hiu","hebrew":"אני רעב","pron":"פּוֹם הִיוּ כְּרָאפּ","sub":""},
-      {"thai":"Hio nam","hebrew":"צמא","pron":"הִיוּ נָאם כְּרָאפּ","sub":""},
-      {"thai":"Mee menu cocktail mai khrap?","hebrew":"יש לכם תפריט קוקטיילים?","pron":"מִי מֶנוּ קוֹקְטֵייל מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Mee menu khong-waan mai khrap?","hebrew":"יש תפריט קינוחים?","pron":"מִי מֶנוּ כּוֹנְג-וָאן מַאי כְּרָאפּ?","sub":""},
-      {"thai":"An-nai nae-nam / a-roy thee-sut?","hebrew":"מה הכי מומלץ / טעים כאן?","pron":"אָן-נַאי נֶה-נָאם / אָ-רוֹי תִּי-סוּט כְּרָאפּ?","sub":""},
-      {"thai":"Phom ao...","hebrew":"אני רוצה...","pron":"פּוֹם אָאוּ...","sub":""},
-      {"thai":"Phom ao an mai / sot-sot","hebrew":"אני רוצה חדש / טרי","pron":"פּוֹם אָאוּ אָן מַאי / סוֹט-סוֹט כְּרָאפּ","sub":""},
-      {"thai":"Mee baeb sot-sot mai?","hebrew":"יש לכם טרי?","pron":"מִי בֶּאבּ סוֹט-סוֹט מַאי כְּרָאפּ?","sub":""},
-      {"thai":"An-nee reu an-nee, an-nai dee kwa?","hebrew":"זה או זה, איזה יותר טוב?","pron":"אָן-נִי רִי אָן-נִי, אָן-נַאי דִי קְוָוא?","sub":""},
-      {"thai":"An-nee doo mai dee","hebrew":"זה לא נראה טוב","pron":"אָן-נִי דוּ מַאי דִי כְּרָאפּ","sub":""},
-      {"thai":"Mee a-haan mang-sa-wi-rat mai?","hebrew":"יש לכם אוכל צמחוני?","pron":"מִי אָ-הָאן מַנְג-סָה-וִירַט מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Mang-sa-wi-rat","hebrew":"צמחוני","pron":"מַנְג-סָה וִירַט","sub":""},
-      {"thai":"Mai sai...","hebrew":"בלי לשים...","pron":"מַאי סַאי...","sub":""},
-      {"thai":"Mai gin moo","hebrew":"אני לא אוכל חזיר","pron":"מַאי גִין מוּ כְּרָאפּ","sub":""},
-      {"thai":"Mai gin goong","hebrew":"אני לא אוכל שרימפס","pron":"מַאי גִין קוּנְג כְּרָאפּ","sub":""},
-      {"thai":"Mai ao moo lae a-haan thalay","hebrew":"אני לא אוכל חזיר ופירות ים","pron":"מַאי אָאוּ מוּ לֶה אָ-הָאן תָּה-לֶה כְּרָאפּ","sub":""},
-      {"thai":"Pla lae mai ao nang","hebrew":"דג פילה בלי עור (מפולט ונקי)","pron":"פְּלָא לֶה מַאי אָאוּ נַאנְג כְּרָאפּ","sub":""},
-      {"thai":"Sos yaak","hebrew":"רוטב בצד","pron":"סוֹס יָאק","sub":""},
-      {"thai":"Phom ao phet maak","hebrew":"אני רוצה חריף מאוד","pron":"פּוֹם אָאוּ פֶט מָאק כְּרָאפּ","sub":""},
-      {"thai":"Mai phet loey","hebrew":"לא חריף בכלל","pron":"מַאי פֶט לֹוי כְּרָאפּ","sub":""},
-      {"thai":"Ao a-haan ron-ron na khrap","hebrew":"בבקשה שהאוכל יהיה חם","pron":"אָאוּ אָ-הָאן רוֹן-רוֹן נָה כְּרָאפּ","sub":""},
-      {"thai":"Tom Yam","hebrew":"מרק טום יאם","pron":"טוֹם יָאם","sub":""},
-      {"thai":"Sen Lek","hebrew":"אטריות אורז דקות","pron":"סֶן לֶק","sub":""},
-      {"thai":"Sen Yai","hebrew":"אטריות אורז רחבות","pron":"סֶן יַאי","sub":""},
-      {"thai":"Ba-mee","hebrew":"אטריות ביצים","pron":"בָּא-מִי","sub":""},
-      {"thai":"Nam","hebrew":"עם מרק (רטוב)","pron":"נָאם","sub":""},
-      {"thai":"Haeng","hebrew":"יבש (ללא מרק)","pron":"הֶנְג","sub":""},
-      {"thai":"Look Chin","hebrew":"כדורי בשר (תוספת)","pron":"לוּק צִ'ין","sub":""},
-      {"thai":"Mee sa-pa-rot look lek mai?","hebrew":"יש לכם אננס קטן?","pron":"מִי סַפּ-פַּה-רוֹט לוּק לֶק מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Sa-pa-rot","hebrew":"אננס","pron":"סַפּ-פַּה-רוֹט","sub":""},
-      {"thai":"Taeng-mo","hebrew":"אבטיח","pron":"תֶּנְג-מוֹ","sub":""},
-      {"thai":"Ma-muang","hebrew":"מנגו","pron":"מָה-מוּאַנְג","sub":""},
-      {"thai":"Gluay","hebrew":"בננה","pron":"גְלוּאַי","sub":""},
-      {"thai":"Ma-prao","hebrew":"קוקוס","pron":"מָה-פְרָאוּ","sub":""},
-      {"thai":"Som-o","hebrew":"פומלה","pron":"סוֹם-אוֹ","sub":""},
-      {"thai":"Farang","hebrew":"גויאבה","pron":"פָא-רָאנְג","sub":""},
-      {"thai":"Chompoo","hebrew":"תפוח מים","pron":"צ'וֹמְפּוּ","sub":""},
-      {"thai":"Ma-khua-thet","hebrew":"עגבנייה","pron":"מָה-כּוּאַה-תֵ'ת","sub":""},
-      {"thai":"Taeng-kwa","hebrew":"מלפפון","pron":"תֶּנְג-כְּוָוא","sub":""},
-      {"thai":"Hua-hom","hebrew":"בצל","pron":"הוּאַה-הוֹם","sub":""},
-      {"thai":"Phak-kaat","hebrew":"חסה","pron":"פָאק-קָאט","sub":""},
-      {"thai":"Phrik","hebrew":"פלפל חריף","pron":"פְרִיק","sub":""},
-      {"thai":"Phak-bung","hebrew":"תרד תאילנדי (מורנינג גלורי)","pron":"פָאק-בּוּנְג","sub":""},
-      {"thai":"Khao-pode ron sai noey","hebrew":"תירס חם עם חמאה","pron":"כָּאוּ-פּוֹט רוֹן סַאי נוֹי","sub":""},
-      {"thai":"Khao Niao Mamuang","hebrew":"מנגו סטיקי רייס","pron":"כָּאוּ נִי-אָוּ מָה-מוּאַנְג","sub":""},
-      {"thai":"Ao I-dtim ma-prao nueng an","hebrew":"אני רוצה גלידת קוקוס אחת","pron":"אָאוּ אָאי-דְטִים מָה-פְרָאוּ נִינְג אָן כְּרָאפּ","sub":""},
-      {"thai":"Nam-plao nueng khuat","hebrew":"בקבוק מים מינרלים אחד","pron":"נָאם-פְּלָאוּ נִינְג כּוּאַט כְּרָאפּ","sub":""},
-      {"thai":"Nam Kaeng","hebrew":"קרח","pron":"נָאם קֶנְג","sub":""},
-      {"thai":"Ao Coke Zero song kra-bpong","hebrew":"אני רוצה 2 קולה זירו","pron":"אָאוּ קוֹק זִירוֹ סוֹנְג קְרָה-בּוֹנְג כְּרָאפּ","sub":""},
-      {"thai":"Taeng-mo Pun","hebrew":"שייק אבטיח","pron":"תֶּנְג-מוֹ פַּאן","sub":""},
-      {"thai":"Mamuang Pun","hebrew":"שייק מנגו","pron":"מָה-מוּאַנְג פַּאן","sub":""},
-      {"thai":"Nam Som Pun","hebrew":"שייק תפוזים","pron":"נָאם סוֹם פַּאן","sub":""},
-      {"thai":"Gluay-Melon pan mai sai nom","hebrew":"שייק בננה מלון בלי חלב","pron":"גְלוּאַי-מֶלוֹן פַּאן מַאי סַאי נוֹם","sub":""},
-      {"thai":"Sai nom","hebrew":"עם חלב","pron":"סַאי נוֹם","sub":""},
-      {"thai":"Mai sai nom","hebrew":"בלי חלב","pron":"מַאי סַאי נוֹם","sub":""},
-      {"thai":"Mai waan maak / Mai sai nam-chuam","hebrew":"לא מתוק מדי / בלי סירופ סוכר","pron":"מַאי וָאן מָאק / מַאי סַאי נָאם-צִ'ירַם","sub":""},
-      {"thai":"Mai sai nam-dtaan loey","hebrew":"אל תשים סוכר בכלל","pron":"מַאי סַאי נָאם-דְטָאן לֹוי כְּרָאפּ","sub":""},
-      {"thai":"Cha ron sai bai sa-ra-nae nueng gaew","hebrew":"כוס תה עם נענע","pron":"צָ'ה רוֹן סַאי בַּאי סָה-רָה-נֶה נִינְג גֶאוּ כְּרָאפּ","sub":""},
-      {"thai":"Ao Blue Margarita nueng gaew","hebrew":"אני רוצה מרגריטה כחולה (כוס אחת)","pron":"אָאוּ בְּלוּ מַרְגָרִיטָה נִינְג גֶאוּ כְּרָאפּ","sub":""},
-      {"thai":"Khor kluea noi dai mai khrap?","hebrew":"אפשר לקבל מלח?","pron":"כּוֹ קְלוּאַה נוֹי דָאי מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Khor kra-dat-thet-chu noi dai mai khrap?","hebrew":"אפשר לקבל מפית? / מגבון?","pron":"כּוֹ קְרָה-דָאט-תִּי-צ'וּ נוֹי דָאי מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Khor mai-jim-fan noi dai mai khrap?","hebrew":"אפשר לקבל קיסם שיניים?","pron":"כּוֹ מַאי-גִ'ים-פַאן נוֹי דָאי מַאי כְּרָאפּ?","sub":""},
-      {"thai":"A-roy maak!","hebrew":"טעים מאוד!","pron":"אָ-רוֹי מָאק כְּרָאפּ!","sub":""},
-      {"thai":"Check bin khrap / Gep tang duay","hebrew":"חשבון בבקשה","pron":"צֶ'ק בִּין כְּרָאפּ / גֶפּ טַאנְג דּוּאַי","sub":""}
-    ]
-  },
-  "numbers":{
-    "name":"מספרים וצבעים",
-    "icon":"🔢",
-    "words":[
-      {"thai":"Rao song khon","hebrew":"אנחנו 2 אנשים","pron":"רָאוֹ סוֹנְג קוֹן","sub":""},
-      {"thai":"Song chin / Song an","hebrew":"2 יחידות","pron":"סוֹנְג צִ'ין / סוֹנְג אָן","sub":""},
-      {"thai":"Song kilo","hebrew":"2 קילוגרם","pron":"סוֹנְג קִילוֹ","sub":""},
-      {"thai":"Nueng","hebrew":"1 (אחת)","pron":"נִינְג","num":"1","sub":""},
-      {"thai":"Song","hebrew":"2 (שתיים)","pron":"סוֹנְג","num":"2","sub":""},
-      {"thai":"Saam","hebrew":"3 (שלוש)","pron":"סָאם","num":"3","sub":""},
-      {"thai":"See","hebrew":"4 (ארבע)","pron":"סִי","num":"4","sub":""},
-      {"thai":"Haa","hebrew":"5 (חמש)","pron":"הָא","num":"5","sub":""},
-      {"thai":"Hok","hebrew":"6 (שש)","pron":"הוֹק","num":"6","sub":""},
-      {"thai":"Jet","hebrew":"7 (שבע)","pron":"גֶ'ט","num":"7","sub":""},
-      {"thai":"Paet","hebrew":"8 (שמונה)","pron":"פֶּט","num":"8","sub":""},
-      {"thai":"Gao","hebrew":"9 (תשע)","pron":"קָאוֹ","num":"9","sub":""},
-      {"thai":"Sip","hebrew":"10 (עשר)","pron":"סִיפּ","num":"10","sub":""},
-      {"thai":"Sip-et","hebrew":"11 (אחת עשרה)","pron":"סִיפּ-אֶט","num":"11","sub":""},
-      {"thai":"Sip-song","hebrew":"12 (שתים עשרה)","pron":"סִיפּ-סוֹנְג","num":"12","sub":""},
-      {"thai":"Sip-saam","hebrew":"13 (שלוש עשרה)","pron":"סִיפּ-סָאם","num":"13","sub":""},
-      {"thai":"Sip-see","hebrew":"14 (ארבע עשרה)","pron":"סִיפּ-סִי","num":"14","sub":""},
-      {"thai":"Sip-haa","hebrew":"15 (חמש עשרה)","pron":"סִיפּ-הָא","num":"15","sub":""},
-      {"thai":"Yee-sip","hebrew":"20 (עשרים)","pron":"יִי-סִיפּ","num":"20","sub":""},
-      {"thai":"Yee-sip-et","hebrew":"21 (עשרים ואחת)","pron":"יִי-סִיפּ-אֶט","num":"21","sub":""},
-      {"thai":"Yee-sip-song","hebrew":"22 (עשרים ושתיים)","pron":"יִי-סִיפּ-סוֹנְג","num":"22","sub":""},
-      {"thai":"Saam-sip","hebrew":"30 (שלושים)","pron":"סָאם-סִיפּ","num":"30","sub":""},
-      {"thai":"See-sip","hebrew":"40 (ארבעים)","pron":"סִי-סִיפּ","num":"40","sub":""},
-      {"thai":"Haa-sip","hebrew":"50 (חמישים)","pron":"הָא-סִיפּ","num":"50","sub":""},
-      {"thai":"Hok-sip","hebrew":"60 (שישים)","pron":"הוֹק-סִיפּ","num":"60","sub":""},
-      {"thai":"Jet-sip","hebrew":"70 (שבעים)","pron":"גֶ'ט-סִיפּ","num":"70","sub":""},
-      {"thai":"Paet-sip","hebrew":"80 (שמונים)","pron":"פֶּט-סִיפּ","num":"80","sub":""},
-      {"thai":"Gao-sip","hebrew":"90 (תשעים)","pron":"קָאוֹ-סִיפּ","num":"90","sub":""},
-      {"thai":"Nueng-roi","hebrew":"100 (מאה)","pron":"נִינְג-רוֹי","num":"100","sub":""},
-      {"thai":"Song-roi","hebrew":"200 (מאתיים)","pron":"סוֹנְג-רוֹי","num":"200","sub":""},
-      {"thai":"Saam-roi","hebrew":"300 (שלוש מאות)","pron":"סָאם-רוֹי","num":"300","sub":""},
-      {"thai":"See-roi","hebrew":"400 (ארבע מאות)","pron":"סִי-רוֹי","num":"400","sub":""},
-      {"thai":"Haa-roi","hebrew":"500 (חמש מאות)","pron":"הָא-רוֹי","num":"500","sub":""},
-      {"thai":"Nueng-phan","hebrew":"1,000 (אלף)","pron":"נִינְג-פָּאן","num":"1,000","sub":""},
-      {"thai":"Song-phan","hebrew":"2,000 (אלפיים)","pron":"סוֹנְג-פָּאן","num":"2,000","sub":""},
-      {"thai":"Saam-phan","hebrew":"3,000 (שלושת אלפים)","pron":"סָאם-פָּאן","num":"3,000","sub":""},
-      {"thai":"Haa-phan","hebrew":"5,000 (חמשת אלפים)","pron":"הָא-פָּאן","num":"5,000","sub":""},
-      {"thai":"Nueng-muen","hebrew":"10,000 (עשרת אלפים)","pron":"נִינְג-מִיוַּאן","num":"10,000","sub":""},
-      {"thai":"See dam","hebrew":"צבע שחור","pron":"סִי דַאם","sub":""},
-      {"thai":"See khao","hebrew":"צבע לבן","pron":"סִי כָּאו","sub":""},
-      {"thai":"See daeng","hebrew":"צבע אדום","pron":"סִי דֶנְג","sub":""},
-      {"thai":"See khiao","hebrew":"צבע ירוק","pron":"סִי כִּי-אוּ","sub":""},
-      {"thai":"See luaeng","hebrew":"צבע צהוב","pron":"סִי לֻוּאַנְג","sub":""},
-      {"thai":"See fah","hebrew":"צבע כחול בהיר (שמיים)","pron":"סִי פָא","sub":""},
-      {"thai":"See nam-ngern","hebrew":"צבע כחול כהה","pron":"סִי נָאם-נְגֶרְן","sub":""},
-      {"thai":"See tao","hebrew":"צבע אפור","pron":"סִי טָאו","sub":""},
-      {"thai":"Lek","hebrew":"קטן","pron":"לֶק","sub":""},
-      {"thai":"Yai","hebrew":"גדול","pron":"יַאי","sub":""},
-      {"thai":"Nid-noi","hebrew":"קצת / מעט","pron":"נִיד-נוֹי","sub":""},
-      {"thai":"Maak","hebrew":"הרבה / מאוד","pron":"מָאק","sub":""},
-      {"thai":"Bao","hebrew":"חלש","pron":"בָּאוֹ","sub":""},
-      {"thai":"Raeng","hebrew":"חזק","pron":"רֶנְג","sub":""},
-      {"thai":"Mai","hebrew":"חדש","pron":"מַאי","sub":""},
-      {"thai":"Gao","hebrew":"ישן (לחפצים)","pron":"גָאוֹ","sub":""}
-    ]
-  },
-  "logistics":{
-    "name":"קניות, שירותים ותחבורה",
-    "icon":"🛍️",
-    "words":[
-      {"thai":"Khun pen khon-khap Bolt chai mai?","hebrew":"אתה הנהג של Bolt?","pron":"קוּן פֶּן קוֹן-כַּאפּ Bolt צַ'אי מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Pai MBK khrap","hebrew":"סע ל-MBK","pron":"פָּאי MBK כְּרָאפּ","sub":""},
-      {"thai":"Tha jur 7-Eleven jort duay na khrap","hebrew":"תעצור בדרך אם תמצא סבן אילבן","pron":"תָּא גֶ'ר סֶבֶן-אִילֶבֶן ג'וֹרְט דּוּאַי נָה כְּרָאפּ","sub":""},
-      {"thai":"Thee-nee nao maak, bao air noi khrap","hebrew":"ממש קר כאן (תחליש מזגן)","pron":"תִּי-נִי נָאוּ מָאק, בָּאוֹ אֶר נוֹי כְּרָאפּ","sub":""},
-      {"thai":"Thee-nee ron maak, poet air raeng noi khrap","hebrew":"ממש חם כאן (תגביר מזגן)","pron":"תִּי-נִי רוֹן מָאק, פֶּרְד אֶר רֶנְג נוֹי כְּרָאפּ","sub":""},
-      {"thai":"Poet miter duay khrap","hebrew":"תפעיל מונה בבקשה","pron":"פֶּרְד מִי-טֶר דּוּאַי כְּרָאפּ","sub":""},
-      {"thai":"Trong pai","hebrew":"סע ישר","pron":"דְרוֹנְג פַּאי","sub":""},
-      {"thai":"Liao kwa","hebrew":"פנה ימינה","pron":"לִי-אוֹ קְוָוא","sub":""},
-      {"thai":"Liao sai","hebrew":"פנה שמאלה","pron":"לִי-אוֹ סַאי","sub":""},
-      {"thai":"Yut thee-nee","hebrew":"עצור כאן","pron":"יוּט תִּי-נִי כְּרָאפּ","sub":""},
-      {"thai":"Jort thee-nee dai mai khrap?","hebrew":"אפשר לחנות כאן?","pron":"ג'וֹרְט תִּי-נִי דָאי מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Eek gee na-thee khrap?","hebrew":"כמה דקות עוד נשאר?","pron":"אִיק קִי נָא-תִי כְּרָאפּ?","sub":""},
-      {"thai":"Glai","hebrew":"רחוק","pron":"גְלַאי","sub":""},
-      {"thai":"Klai-klai","hebrew":"קרוב / ליד","pron":"קְלַאי-קְלַאי","sub":""},
-      {"thai":"Cha-cha noi khrap","hebrew":"סע לאט (תאט קצת)","pron":"צָ'א-צָ'א נוֹי כְּרָאפּ","sub":""},
-      {"thai":"Rew-rew","hebrew":"מהר מהר","pron":"רֶאוּ-רֶאוּ","sub":""},
-      {"thai":"Song khon thao-rai khrap?","hebrew":"כמה עולה ל-2 אנשים?","pron":"סוֹנְג קוֹן תַּאוֹ-רַאי כְּרָאפּ?","sub":""},
-      {"thai":"Phom yak chao motobike khrap","hebrew":"אני רוצה לשכור אופנוע","pron":"פּוֹם יָאק צָ'אוֹ מוֹטוֹ-בַּאיְק כְּרָאפּ","sub":""},
-      {"thai":"Ra-kha wan la thao-rai khrap?","hebrew":"מה המחיר ליום?","pron":"רָא-כָּא וַואן לָה תַּאוֹ-רַאי כְּרָאפּ?","sub":""},
-      {"thai":"Thao-rai khrap?","hebrew":"כמה עולה?","pron":"תָּאוֹ-רַאי כְּרָאפּ?","sub":""},
-      {"thai":"Doo choey-choey khrap","hebrew":"בינתיים רק מסתכל / מתרשם","pron":"דוּ צֶ'ה-אוֹי צֶ'ה-אוֹי כְּרָאפּ","sub":""},
-      {"thai":"Phaeng pai khrap","hebrew":"זה יקר מדי","pron":"פֶּנְג פָּאי כְּרָאפּ","sub":""},
-      {"thai":"Lot noi dai mai khrap?","hebrew":"תוכל לעשות הנחה קטנה?","pron":"לוֹט נוֹי דָאי מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Khor ra-kha pi-set / ra-kha dee khrap","hebrew":"תעשה לי מחיר מיוחד / הוגן","pron":"כּוֹ רָא-כָּא פִּי-סֶט / רָא-כָּא דִי כְּרָאפּ","sub":""},
-      {"thai":"Ao grade dee thee-soot","hebrew":"אני רוצה את הגרסה הכי איכותית","pron":"אָאוּ גְרֵייד דִי תִּי-סוּט כְּרָאפּ","sub":""},
-      {"thai":"An-nee khong-jing rue khong-plom?","hebrew":"זה אמיתי או חיקוי?","pron":"אָן-נִי כּוֹנְג-גִ'ינְג רִי כּוֹנְג-פְּלוֹם?","sub":""},
-      {"thai":"Phom ao an-nee duay","hebrew":"אני אקח גם את זה","pron":"פּוֹם אָאוּ אָן-נִי דּוּאַי","sub":""},
-      {"thai":"Mai tong ngen-ton khrap","hebrew":"לא צריך עודף (טיפ)","pron":"מַאי טוֹנְג נְגֶן-טוֹן כְּרָאפּ","sub":""},
-      {"thai":"Mai pen rai, mee raan eun","hebrew":"לא חשוב, יש עוד חנויות","pron":"מַאי פֶּן רַאי, מִי רָאן אֶן","sub":""},
-      {"thai":"Rong-raem","hebrew":"מלון","pron":"רוֹנְג-רֶם","sub":""},
-      {"thai":"Chuay tham-khwam-sa-ad hong saam-soon-hok noi dai mai khrap?","hebrew":"אפשר לנקות את חדר 306?","pron":"צ'וּאַי תַּאם-כְּוָואם-סָה-אָד הוֹנְג סָאם-סוּן-הוֹק נוֹי דָאי מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Hong sa-ad","hebrew":"חדר נקי","pron":"הוֹנְג סָה-אָד","sub":""},
-      {"thai":"Mee pha dtong sak khrap","hebrew":"יש לי כביסה לעשות","pron":"מִי פָא דְטָנְג סַאק כְּרָאפּ","sub":""},
-      {"thai":"Eek gee chua-mong set khrap?","hebrew":"עוד כמה שעות זה מוכן?","pron":"אִיק קִי צ'וּאַה-מוֹנְג סֶט כְּרָאפּ?","sub":""},
-      {"thai":"Set laew reu yang khrap?","hebrew":"האם זה מוכן / הסתיים?","pron":"סֶט לֵאוּ רֶאוּ יַאנְג כְּרָאפּ?","sub":""},
-      {"thai":"Hong-nam yuu thee-nai khrap?","hebrew":"איפה השירותים?","pron":"הוֹנְג-נָאם יוּ תִּי-נַאי כְּרָאפּ?","sub":""},
-      {"thai":"Thee-nee mee dtoo ATM thee-nai khrap?","hebrew":"איפה יש כספומט?","pron":"תִּי-נִי מִי דְטוּ ATM תִּי-נַאי כְּרָאפּ?","sub":""},
-      {"thai":"Khun nuad hai phom mai khrap?","hebrew":"את עושה לי מסאז'?","pron":"קוּן נוּאַד הָאי פּוֹם מַאי כְּרָאפּ?","sub":""},
-      {"thai":"Yak nuad, dtae phom maa gap phan-ra-ya khrap","hebrew":"אני רוצה, אבל אני פה עם אשתי 😃","pron":"יָאק נוּאַד, דְטֶה פּוֹם מָא גָאפּ פַאן-רָה-יָה כְּרָאפּ","sub":""},
-      {"thai":"Nuad bao-bao, phom mai chop raeng-raeng khrap","hebrew":"תעשי חלש, אני לא אוהב חזק","pron":"נוּאַד בָּאוֹ-בָּאוֹ, פּוֹם מַאי צ'וֹפּ רֶנְג-רֶנְג כְּרָאפּ","sub":""},
-      {"thai":"Nuad sa-baay, mai pen rai khrap","hebrew":"זה נעים, הכל בסדר","pron":"נוּאַד סָה-בַּאי, מַאי פֶּן רַאי כְּרָאפּ","sub":""},
-      {"thai":"Phom mai sabai loey khrap","hebrew":"אני לא מרגיש טוב בכלל","pron":"פּוֹם מַאי סַבַּאי לֹוי כְּרָאפּ","sub":""},
-      {"thai":"Jep / Puat thee-nee khrap","hebrew":"כאן כואב לי","pron":"גֶ'פּ / פּוּאַט תִּי-נִי כְּרָאפּ","sub":""},
-      {"thai":"Puat","hebrew":"כאב פנימי (בטן/ראש)","pron":"פּוּאַט","sub":""},
-      {"thai":"Jep","hebrew":"כואב מפציעה / חתך / מכה","pron":"גֶ'פּ","sub":""},
-      {"thai":"Mor","hebrew":"רופא","pron":"מוֹר","sub":""},
-      {"thai":"Rong-paya-baan","hebrew":"בית חולים","pron":"רוֹנְג-פָּיָה-בָּאן","sub":""},
-      {"thai":"Raan-khai-ya","hebrew":"בית מרקחת","pron":"רָאן-כָּאי-יָא","sub":""},
-      {"thai":"Ya-nuad","hebrew":"משחה לשרירים","pron":"יָא-נוּאַד","sub":""},
-      {"thai":"Ya-mong","hebrew":"טייגר באם","pron":"יָא-מוֹנְג","sub":""},
-      {"thai":"Wan-hang-jorakhe","hebrew":"אלוורה","pron":"וָאן-הָאנְג-ג'וֹרָה-כֵּה","sub":""},
-      {"thai":"Ya-tha-yung","hebrew":"משחה נגד עקיצות יתושים","pron":"יָא-תָא-יוּנְג","sub":""},
-      {"thai":"Kha buam","hebrew":"הרגל נפוחה / נפיחות","pron":"כָקָא בּוּאַם","sub":""},
-      {"thai":"Khor hai haai vai-vai na khrap","hebrew":"תרגיש טוב / רפואה שלמה","pron":"כּוֹ הָאי הָאי וַאי-וַאי נָה כְּרָאפּ","sub":""}
-    ]
-  }
-};
-const sevenEleven={"sweets":[{"name":"Coconut Lava Mochi (April’s Bakery)","desc":"מוצ׳י רך עם מילוי קוקוס קרמי “לבה”. הלהיט של טיקטוק.","price":"39฿"},{"name":"Salted Egg Mochi","desc":"שילוב מושלם של מתוק ומלוח. ויראלי מאוד.","price":"35฿"},{"name":"Chocolate Mochi","desc":"מרקם פודינגי עשיר ורך. מומלץ לחובבי שוקולד.","price":"32฿"}],"beauty":[{"name":"Clear Nose BB Cream","desc":"BB קרם נגד אקנה, מעולה לעור רגיש.","price":"49฿"},{"name":"Garnier Vitamin C Serum","desc":"להבהרת כתמים, נספג במהירות.","price":"39฿"}],"spicy":[{"name":"Lay’s Mieng Kam","desc":"טעם תבלין תאילנדי (מתוק-חריף).","price":"35฿"},{"name":"Mama Green Curry Ramen","desc":"חריף וצמחוני.","price":"22฿"}],"meals":[{"name":"Cheese Toastie","desc":"המלך של הסבן אילבן. חובה לבקש שיחממו לכם!","price":"32–44฿"},{"name":"Spinach & Cheese Sandwich","desc":"אופציה צמחונית מעולה ועשירה.","price":"39–44฿"}],"drinks":[{"name":"Meiji Banana Milk","desc":"המשקה הכי מפורסם בטיקטוק. מתוק וקרמי.","price":"20฿"},{"name":"Coconut Water","desc":"ללא תוספת סוכר, הכי מרענן שיש.","price":"20฿"}]};
-const destData={"phuket":{"name":"פוקט (Phuket)","subtitle":"אי גדול ומגוון מאוד – חופים, אוכל, שווקים, תצפיות, אקשן וריזורטים ברמה גבוהה.","sections":[{"h":"🗺️ אזורי לינה","c":"<ul class='guide-list'><li><b>Patong, Karon, Kata:</b> תיירותי, עמוס, חיי לילה, לוגיסטיקה קלה.</li><li><b>Bang Tao, Surin, Kamala:</b> יוקרתי, נקי, פתוח, ריזורטים איכותיים.</li><li><b>Rawai, Nai Harn, Yanui:</b> טבעי, פחות מסחרי.</li><li><b>Phuket Town:</b> שווקים, אוכל מקומי וארכיטקטורה סינית-פורטוגזית.</li></ul>"},{"h":"🏖️ חופים","c":"<ul class='guide-list'><li><b>Patong:</b> לוגיסטיקה וספורט ימי.</li><li><b>Bang Tao:</b> רצועה ארוכה ורגועה.</li><li><b>Surin:</b> שקיעה חזקה.</li><li><b>Freedom:</b> שקט ומים שקופים.</li><li><b>Nai Harn / Yanui / Kata / Kamala:</b> חופים מצוינים לשילוב משפחתי.</li></ul>"},{"h":"🍜 שווקים ואוכל","c":"<ul class='guide-list'><li>Malin Plaza, Boat Avenue, Fun Friday Market, Bang Tao Night Market, Naka Weekend Market, Rawai Seafood Market.</li></ul>"},{"h":"🎢 אטרקציות","c":"<ul class='guide-list'><li>Andamanda Water Park, Hanuman World, Three Monkeys, Similan Islands, James Bond Island, Phuket Elephant Sanctuary.</li></ul>"},{"h":"💡 טיפים תפעוליים","c":"<ul class='guide-list'><li>להשתמש ב-InDrive/Bolt, לשקול ואן יומי למשפחה של 6, לשלב חוף בבוקר ושוק/תצפית בערב.</li></ul>"}]},"krabi":{"name":"קראבי (Krabi) & קו לנטה","subtitle":"צוקי גיר, איים, טבע וקצב רגוע יותר מפוקט.","sections":[{"h":"🗺️ אזורי לינה","c":"<ul class='guide-list'><li>Ao Nang Beach Road, Noppharat Thara, Railay, Koh Lanta.</li></ul>"},{"h":"🏖️ חופים ואיים","c":"<ul class='guide-list'><li>Phra Nang Cave Beach, Railay West, Tonsai, Hong Island, 4 Islands, Relax Beach, Klong Khong.</li></ul>"},{"h":"🍜 שווקים ואוכל","c":"<ul class='guide-list'><li>Ao Nang Landmark Night Market, Krabi Town Walking Street, רוטי בננה, סאטה ופירות ים בגריל.</li></ul>"},{"h":"🎢 אטרקציות","c":"<ul class='guide-list'><li>Emerald Pool, Hot Springs, Ao Thalane Kayaks, Tiger Cave Temple.</li></ul>"},{"h":"💡 טיפים תפעוליים","c":"<ul class='guide-list'><li>לריילי מגיעים בלונגטייל בלבד. משפחה של 6 – עדיף סירה פרטית.</li></ul>"}]},"samui":{"name":"קוסמוי (Koh Samui)","subtitle":"אי נוח למשפחות עם חופים, שווקים, מסעדות ונקודות שקיעה.","sections":[{"h":"🗺️ אזורי לינה","c":"<ul class='guide-list'><li>Chaweng, Bophut/Fisherman’s Village, Lamai.</li></ul>"},{"h":"🏖️ חופים","c":"<ul class='guide-list'><li>Chaweng Beach, Silver Beach, Coral Cove, Choeng Mon, Taling Ngam.</li></ul>"},{"h":"🍜 שווקים ואוכל","c":"<ul class='guide-list'><li>Fisherman’s Village, Lamai Night Market, Tiki Box, El Gaucho.</li></ul>"},{"h":"🎢 אטרקציות","c":"<ul class='guide-list'><li>Overlap Rock, The Cocoon, Pig Island, Na Muang, Magic Garden, Coco Tam’s, Ark Bar, SEEN.</li></ul>"},{"h":"💡 טיפים תפעוליים","c":"<ul class='guide-list'><li>לסגור מחיר מראש ב-Songthaew. נהג פרטי ליום נוח למשפחה.</li></ul>"}]},"bangkok":{"name":"בנגקוק (Bangkok)","subtitle":"קניות, אוכל, שווקים, תחבורה חכמה, רופטופים וחיי לילה.","sections":[{"h":"🗺️ אזורי לינה","c":"<ul class='guide-list'><li>Siam/Ratchathewi/Pratunam, Asok/Nana/Sukhumvit, Riverside.</li></ul>"},{"h":"🛍️ קניונים ושווקים","c":"<ul class='guide-list'><li>MBK, Platinum, Icon Siam, Siam Paragon, Chatuchak, Pratunam.</li></ul>"},{"h":"🍜 אוכל ואטרקציות עירוניות","c":"<ul class='guide-list'><li>Chinatown, Jodd Fairs, Asiatique, Train Night Market Srinakarin, Lumpini Park, Bang Krachao.</li></ul>"},{"h":"🌃 רופטופים וחיי לילה","c":"<ul class='guide-list'><li>Khao San, Sukhumvit, Octave, Above Eleven, Tichuca, Brewski.</li></ul>"},{"h":"💡 טיפים תפעוליים","c":"<ul class='guide-list'><li>להתנהל לפי BTS ואזורים, לא לפי קילומטרים. להשתמש בנהר וב-BTS כדי לעקוף פקקים.</li></ul>"}]}};
-let stack=['mainMenu'];let stats=JSON.parse(localStorage.getItem('lior_stats')||'{"total":0,"correct":0}');let wrongBank=JSON.parse(localStorage.getItem('lior_wrong_bank')||'{}');let quizPool=[],quizIdx=0,score=0,quizLen=20,currentQuizMode='normal';
-function getWordKey(w){return(w?.thai||'').trim().toLowerCase()}function saveWrongBank(){localStorage.setItem('lior_wrong_bank',JSON.stringify(wrongBank));updateWrongPracticeButton()}function getWrongBankCount(){return Object.keys(wrongBank).length}function updateWrongPracticeButton(){const c=getWrongBankCount(),b=document.getElementById('wrongPracticeBtn'),i=document.getElementById('wrongBankInfo');if(b){b.innerText=`🧠 תרגול טעויות (${c})`;b.disabled=c===0}if(i)i.innerText=`${c} מילים במאגר`}function addWrongWord(w){const k=getWordKey(w);if(!k)return;wrongBank[k]={thai:w.thai,hebrew:w.hebrew,pron:w.pron||'',num:w.num||'',sub:w.sub||'',successCount:0};saveWrongBank()}function markCorrectInWrongPractice(w){const k=getWordKey(w);if(!k||!wrongBank[k])return;wrongBank[k].successCount=(wrongBank[k].successCount||0)+1;if(wrongBank[k].successCount>=2)delete wrongBank[k];saveWrongBank()}function resetWrongBank(){if(!confirm('לאפס את מאגר הטעויות?'))return;localStorage.removeItem('lior_wrong_bank');wrongBank={};updateWrongPracticeButton();renderStats();alert('מאגר הטעויות אופס.');goHome()}function showScreen(id,push=true){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const e=document.getElementById(id);if(!e)return;e.classList.add('active');if(push&&stack[stack.length-1]!==id)stack.push(id);if(id==='statsScreen')renderStats();if(id==='mainMenu')updateWrongPracticeButton();window.scrollTo(0,0)}function goBack(){if(stack.length>1){stack.pop();showScreen(stack[stack.length-1],false)}}function goHome(){stack=['mainMenu'];showScreen('mainMenu',false)}function toggleAcc(h){const c=h.nextElementSibling;if(!c)return;c.classList.toggle('open');const a=h.querySelector('.acc-arrow');if(a)a.textContent=c.classList.contains('open')?'▲':'▼'}function loadLearnMenu(){let html="<h2 style='margin-bottom:12px'>בחר קטגוריה:</h2>";for(let k in vocab){const c=vocab[k].words.length;html+=`<div class="btn-main" onclick="showWords('${k}')"><span>${vocab[k].icon}</span> ${vocab[k].name} <span class="muted" style="color:white">(${c})</span></div>`}document.getElementById('categoryList').innerHTML=html;showScreen('learnMenu')}function showWords(cat){const c=vocab[cat];if(!c)return;let html=`<h2 style="margin-bottom:12px">${c.icon} ${c.name}</h2>`,last='';c.words.forEach(w=>{if((w.sub||'')!==last){last=w.sub||'';if(last)html+=`<div class="sub-title">${last}</div>`}html+=`<div class="card"><div class="word-head"><strong style="direction:ltr;text-align:left">${w.thai}</strong>${w.num?`<span class="num-badge">${w.num}</span>`:''}</div><div>${w.hebrew}</div><small>${w.pron}</small></div>`});document.getElementById('categoryList').innerHTML=html;showScreen('learnMenu')}function searchWord(v){const r=document.getElementById('searchResults');v=(v||'').trim();if(!v){r.innerHTML='';return}let all=[];Object.values(vocab).forEach(c=>all.push(...c.words));const vl=v.toLowerCase();const f=all.filter(w=>(w.hebrew||'').includes(v)||(w.thai||'').toLowerCase().includes(vl)||(w.pron||'').includes(v)||(w.num||'').includes(v)).slice(0,10);r.innerHTML=f.map(w=>`<div class="card" style="margin-bottom:6px"><div class="word-head"><b style="direction:ltr;text-align:left">${w.thai}</b>${w.num?`<span class="num-badge">${w.num}</span>`:''}</div><div>${w.hebrew}</div><div class="muted">(${w.pron})</div></div>`).join('')}function getAllWordsUniqueByThai(scope='all'){let all=[];if(scope&&scope!=='all'&&vocab[scope])all=[...vocab[scope].words];else Object.values(vocab).forEach(c=>all.push(...c.words));const seen=new Set(),u=[];for(const w of all){const k=getWordKey(w);if(!k||seen.has(k))continue;seen.add(k);u.push(w)}return u}function startQuiz(scope='all'){const u=getAllWordsUniqueByThai(scope);if(u.length<2){alert('אין מספיק מילים למבחן.');return}quizLen=Math.min(20,u.length);quizPool=[...u].sort(()=>.5-Math.random()).slice(0,quizLen);quizIdx=0;score=0;currentQuizMode='normal';renderQ();showScreen('quizScreen')}function startWrongAnswersQuiz(){const w=Object.values(wrongBank).map(x=>({thai:x.thai,hebrew:x.hebrew,pron:x.pron||'',num:x.num||'',sub:x.sub||''}));if(w.length<1){alert('אין כרגע טעויות שמורות לתרגול.');return}quizLen=Math.min(20,w.length);quizPool=[...w].sort(()=>.5-Math.random()).slice(0,quizLen);quizIdx=0;score=0;currentQuizMode='wrong';renderQ();showScreen('quizScreen')}function renderQ(){const q=quizPool[quizIdx];if(!q){goHome();return}document.getElementById('quizModeBadge').innerText=currentQuizMode==='wrong'?'מצב: תרגול טעויות':'מצב: מבחן רגיל';document.getElementById('quizProgress').innerText=`שאלה ${quizIdx+1} / ${quizLen}`;document.getElementById('qThai').innerText=q.thai;const o=document.getElementById('quizOptions');o.innerHTML='';const all=getAllWordsUniqueByThai('all').map(w=>w.hebrew).filter(Boolean),correct=q.hebrew,dist=Array.from(new Set(all.filter(h=>h!==correct))).sort(()=>.5-Math.random()).slice(0,3),choices=[correct,...dist].sort(()=>.5-Math.random());choices.forEach(opt=>{const d=document.createElement('div');d.className='quiz-option';d.innerText=opt;d.onclick=()=>{const ok=opt===correct;if(ok){d.classList.add('correct');score++;stats.correct++;if(currentQuizMode==='wrong')markCorrectInWrongPractice(q)}else{d.classList.add('wrong');Array.from(o.children).forEach(b=>{if(b.innerText===correct)b.classList.add('correct')});addWrongWord(q)}stats.total++;localStorage.setItem('lior_stats',JSON.stringify(stats));Array.from(o.children).forEach(b=>b.onclick=null);document.getElementById('nextQuizBtn').style.display='block'};o.appendChild(d)});document.getElementById('nextQuizBtn').style.display='none'}function nextQuestion(){quizIdx++;if(quizIdx<quizLen)renderQ();else{alert(currentQuizMode==='wrong'?`סיום תרגול טעויות: ${score}/${quizLen}`:`ציון: ${score}/${quizLen}`);goHome()}}function openDest(id){const d=destData[id]||{name:'בקרוב',subtitle:'',sections:[]};document.getElementById('destTitle').innerText=d.name;document.getElementById('destSubtitle').innerText=d.subtitle||'';document.getElementById('destSections').innerHTML=(d.sections||[]).map(s=>`<div class="accordion"><div class="acc-header" onclick="toggleAcc(this)">${s.h} <span class="acc-arrow">▼</span></div><div class="acc-content">${s.c}</div></div>`).join('')||`<div class="card"><b>אין עדיין תוכן ליעד הזה.</b></div>`;showScreen('destDetail')}function renderStats(){document.getElementById('statTotal').innerText=stats.total;document.getElementById('statPercent').innerText=(stats.total>0?Math.round(stats.correct/stats.total*100):0)+'%';document.getElementById('statWrongCount').innerText=getWrongBankCount()}function resetStats(){if(!confirm('לאפס את הסטטיסטיקות?'))return;localStorage.removeItem('lior_stats');stats={total:0,correct:0};renderStats();alert('הסטטיסטיקות אופסו.');goHome()}function renderSevenList(items){return items.map(it=>`<div class="item-card"><div class="item-head"><div class="item-name">${it.name}</div><div class="price-tag">${it.price}</div></div><div class="item-desc">${it.desc}</div></div>`).join('')}function init(){document.getElementById('711_sweets').innerHTML=renderSevenList(sevenEleven.sweets);document.getElementById('711_beauty').innerHTML=renderSevenList(sevenEleven.beauty);document.getElementById('711_spicy').innerHTML=renderSevenList(sevenEleven.spicy);document.getElementById('711_meals').innerHTML=renderSevenList(sevenEleven.meals);document.getElementById('711_drinks').innerHTML=renderSevenList(sevenEleven.drinks);updateWrongPracticeButton()}init();
-</script></body></html>
+const CATS=[{"k":"c1","name":"היכרות, שיחה וחופשה","icon":"💬"},{"k":"c2","name":"מסעדה, שתייה ופירות","icon":"🍜"},{"k":"c3","name":"מספרים, צבעים ומזג אוויר","icon":"🔢"},{"k":"c4","name":"קניות, מונית, מלון ובריאות","icon":"🛍️"},{"k":"c5","name":"קליטת עובדים","icon":"✈️"}];
+const WORDS=[{"id":"B1-8","c":"c1","t":"Mot laew","h":"נגמר","p":"מוֹט לֵאוּ"},{"id":"S-talk-8","c":"c1","t":"Yin dee khrap","h":"בבקשה / זה העונג שלי","p":"יִין דִי כְּרָאפּ"},{"id":"B1-39","c":"c1","t":"Pai hard rock","h":"נוסעים להארד רוק","p":"פַּאי הָארְד רוֹק"},{"id":"S-talk-21","c":"c1","t":"Phut pha-sa ang-krit dai mai khrap?","h":"אתה יודע אנגלית?","p":"פּוּט פָּא-סָה אַנְג-קְרִיט דָאי מַאי כְּרָאפּ?"},{"id":"S-talk-35","c":"c1","t":"Phom chop muang thai maak khrap","h":"אני מאוד אוהב את תאילנד","p":"פּוֹם צ'וֹפּ מוּאַנְג תָּאי מָאק כְּרָאפּ"},{"id":"S-talk-27","c":"c1","t":"Fang noi khrap","h":"תקשיב רגע","p":"פָאנְג נוֹי כְּרָאפּ"},{"id":"S-talk-10","c":"c1","t":"Mai pen rai","h":"לא נורא / הכל בסדר","p":"מַאי פֶּן רַאי"},{"id":"S-talk-6","c":"c1","t":"Khun jai-dee maak, khop khun na khrap","h":"את מאוד נחמדה, תודה על היחס","p":"קוּן גַ'אי-דִי מָאק, כּוֹפּ קוּן נָה כְּרָאפּ"},{"id":"B2-9","c":"c1","t":"Jing ror?","h":"באמת?","p":"גִ'ינְג רוֹ?"},{"id":"B1-33","c":"c1","t":"Phak phon","h":"חופשה / מנוחה","p":"פַּאק פּוֹן"},{"id":"B1-19","c":"c1","t":"Suai mak","h":"יפה מאוד","p":"סוּאַי מָאק"},{"id":"S-talk-40","c":"c1","t":"Khun geng maak khrap","h":"אתה מקצוען / תותח","p":"קוּן קֶנְג מָאק כְּרָאפּ"},{"id":"B1-42","c":"c1","t":"Klap jaak thai song wan laew","h":"לפני יומיים חזרתי מתאילנד","p":"קְלַאפּ ג׳ָאק טַאי סוֹנְג וַאן לֵאוּ"},{"id":"S-talk-0","c":"c1","t":"Sabai dee mai khrap?","h":"מה שלומך?","p":"סַבַּאי דִי מַאי כְּרָאפּ?"},{"id":"S-talk-41","c":"c1","t":"Chai mai? / cha?","h":"נכון?","p":"צַ'אי מַאי? / צַ'ה?"},{"id":"B2-18","c":"c1","t":"Khun dee maak khrap","h":"אתה אדם טוב מאוד","p":"קוּן דִי מָאק קְרָאפּ"},{"id":"S-talk-13","c":"c1","t":"Khun chue arai?","h":"איך קוראים לך?","p":"קוּן שׁוּ אָרָאי?"},{"id":"B2-23","c":"c1","t":"Khun maa jaak nai?","h":"מאיפה אתה?","p":"קוּן מָא גָ'אק נַאי?"},{"id":"S-talk-31","c":"c1","t":"Tham arai?","h":"מה אתה עושה?","p":"תַ'אם אָרָאי?"},{"id":"S-talk-23","c":"c1","t":"Phom mai khoi khao jai khrap","h":"אני לא מבין כל כך טוב","p":"פּוֹם מַאי כּוֹי כָּאוּ גָ'אי כְּרָאפּ"},{"id":"B1-18","c":"c1","t":"Nai wongkan kosang","h":"בתחום הבניין","p":"נַאי ווֹנְג קָאן קוֹ סָאנְג"},{"id":"B1-41","c":"c1","t":"Muea wan klap jaak thai","h":"אתמול חזרתי מתאילנד","p":"מְוּאַה וַאן קְלַאפּ ג׳ָאק טַאי"},{"id":"B1-27","c":"c1","t":"Song wan","h":"יומיים","p":"סוֹנְג וַאן"},{"id":"B2-22","c":"c1","t":"Mai khao jai","h":"אני לא מבין","p":"מַאי קָאוֹ גָ'אי"},{"id":"B2-16","c":"c1","t":"Phom tham-ngan HR","h":"אני עובד ב-HR","p":"פּוֹם תָּאם-נְגָאן אֵיְיץ'-אָר"},{"id":"S-talk-12","c":"c1","t":"Juer gan khrap","h":"נתראה","p":"גֶ'ר קָאן כְּרָאפּ"},{"id":"S-talk-22","c":"c1","t":"Phom phut pha-sa thai dai nid-noi khrap","h":"אני מדבר תאילנדית מעט","p":"פּוֹם פּוּד פָא-סָא תַּאי דָאי נִיד-נוֹי כְּרָאפּ"},{"id":"B1-28","c":"c1","t":"Sam wan","h":"שלושה ימים","p":"סַאם וַאן"},{"id":"B1-21","c":"c1","t":"Sut yot","h":"מדהים / מצוין","p":"סוּט יוֹט"},{"id":"B1-40","c":"c1","t":"Mot wan phak phon laew","h":"החופשה נגמרה","p":"מוֹט וַאן פַּאק פּוֹן לֵאוּ"},{"id":"S-talk-20","c":"c1","t":"Khun dtaeng-ngaan laew reu yang khrap?","h":"אתה נשוי? / את נשואה?","p":"קוּן דְטֶנְג-נְגָאן לֵאוּ רֶאוּ יַאנְג כְּרָאפּ?"},{"id":"B1-38","c":"c1","t":"Klap pai krung thep","h":"חוזרים לבנגקוק","p":"קְלַאפּ פַּאי קְרוּנְג טֵפּ"},{"id":"B2-20","c":"c1","t":"Pee-chai","h":"אח שלי / חבר","p":"פִּי-צ'אי"},{"id":"B1-16","c":"c1","t":"Khun pen khon thai mai?","h":"את מתאילנד?","p":"קוּן פֶּן קוֹן טַאי מַאי?"},{"id":"B1-10","c":"c1","t":"Set laew mai?","h":"סיימת?","p":"סֶט לֵאוּ מַאי?"},{"id":"B2-17","c":"c1","t":"Khun suay maak","h":"את יפה מאוד","p":"קוּן סוּאַי מָאק"},{"id":"S-talk-9","c":"c1","t":"Khor thot khrap","h":"סליחה / מצטער","p":"כּוֹ-תּוֹט כְּרָאפּ"},{"id":"B1-32","c":"c1","t":"Athit naa","h":"שבוע הבא","p":"אָא תִּיט נָא"},{"id":"S-talk-38","c":"c1","t":"Wan-nee","h":"היום","p":"וַואן-נִי"},{"id":"B1-4","c":"c1","t":"Diao ma","h":"תיכף בא","p":"דִיאוּ מָא"},{"id":"S-talk-33","c":"c1","t":"Khor khit doo gon khrap","h":"בסדר, אני אחשוב על זה","p":"כּוֹ קִית דוּ גוֹן כְּרָאפּ"},{"id":"S-talk-14","c":"c1","t":"Phom chue lior khrap","h":"שמי ליאור","p":"פּוֹם שׁוּ לִיאוֹר כְּרָאפּ"},{"id":"S-talk-39","c":"c1","t":"Phrung-nee","h":"מחר","p":"פְּרוּנְג-נִי"},{"id":"B1-0","c":"c1","t":"Phom mee","h":"יש לי","p":"פּוֹם מִי"},{"id":"B2-1","c":"c1","t":"Jing di?!","h":"אשכרה?! / רציני?!","p":"גִ'ינְג דִי?!"},{"id":"S-talk-34","c":"c1","t":"Phom maa thiao muang thai took pee khrap","h":"כל שנה אני מגיע לביקור בתאילנד","p":"פּוֹם מָא תִּיאַוּ מוּאַנְג תָּאי תּוּק פִּי כְּרָאפּ"},{"id":"B1-25","c":"c1","t":"Ton nee","h":"עכשיו","p":"טוֹן נִי"},{"id":"S-talk-11","c":"c1","t":"Chok dee khrap","h":"בהצלחה!","p":"צ'וֹק דִי כְּרָאפּ"},{"id":"S-talk-25","c":"c1","t":"Khor whatsapp khong khun noi khrap","h":"תן לי את הווטסאפ שלך","p":"כּוֹ WhatsApp כּוֹנְג קוּן נוֹי כְּרָאפּ"},{"id":"B1-34","c":"c1","t":"Ma thiao","h":"באנו לחופשה / לטייל","p":"מָא תִּיאוּ"},{"id":"B1-1","c":"c1","t":"Phom mai mee","h":"אין לי","p":"פּוֹם מַאי מִי"},{"id":"S-talk-17","c":"c1","t":"Phom maa jaak israel khrap","h":"אני מישראל","p":"פּוֹם מָא גָ'אק יִשְׂרָאֵל כְּרָאפּ"},{"id":"B1-37","c":"c1","t":"Krung thep","h":"בנגקוק, עיר המלאכים","p":"קְרוּנְג טֵפּ"},{"id":"B1-11","c":"c1","t":"Set laew","h":"הסתיים","p":"סֶט לֵאוּ"},{"id":"B1-17","c":"c1","t":"Phom pen HR manager","h":"אני מנהל כוח אדם","p":"פּוֹם פֶּן אֵייץ׳ אָר מֶנֶג׳ֶר"},{"id":"S-talk-26","c":"c1","t":"Pim whatsapp maa na, phom phut thai nid-noi khrap","h":"תכתוב לי בווטסאפ הודעה, אני מדבר מעט תאילנדית","p":"פִּים WhatsApp מָא נָה, פּוֹם פּוּד תַּאי נִיד-נוֹי כְּרָאפּ"},{"id":"B1-29","c":"c1","t":"Ha wan","h":"חמישה ימים","p":"הָא וַאן"},{"id":"S-talk-37","c":"c1","t":"Phom maa phak-phon sip wan khrap","h":"באתי לחופשה של 10 ימים","p":"פּוֹם מָא פַּאק-פּוֹן סִּיפּ וַואן כְּרָאפּ"},{"id":"B1-2","c":"c1","t":"Mai jam pen","h":"אין לי צורך","p":"מַאי ג׳ַאם פֶּן"},{"id":"B1-5","c":"c1","t":"Thueng khio phom laew","h":"עכשיו תורי","p":"תְּנְג קִיוּ פּוֹם לֵאוּ"},{"id":"B1-15","c":"c1","t":"Nee luk sao phom","h":"זו הבת שלי","p":"נִי לוּק סָאוּ פּוֹם"},{"id":"B1-9","c":"c1","t":"Mot laew mai?","h":"נגמר?","p":"מוֹט לֵאוּ מַאי?"},{"id":"B2-19","c":"c1","t":"Phom rian pha-sa thai nit-noi","h":"למדתי קצת תאית","p":"פּוֹם רִיאַן פָּא-סָא תָּאי נִיט-נוֹי"},{"id":"S-talk-30","c":"c1","t":"Jai yen yen khrap","h":"תירגע / קח באיזי","p":"גַ'אי יֶן יֶן כְּרָאפּ"},{"id":"S-talk-43","c":"c1","t":"Gor-dai","h":"אוקיי, זורם / מתאים","p":"קוֹ-דָאי"},{"id":"S-talk-29","c":"c1","t":"Deaw phom glap maa thee-lang khrap","h":"אני אחזור יותר מאוחר","p":"דְיָאוּ פּוֹם גְלָאפּ מָא תִּי-לַאנְג כְּרָאפּ"},{"id":"B1-43","c":"c1","t":"Klap jaak thai athit thi laew","h":"חזרתי לפני שבוע מתאילנד","p":"קְלַאפּ ג׳ָאק טַאי אָא תִּיט טִי לֵאוּ"},{"id":"B1-35","c":"c1","t":"Wan nee ma thueng laew","h":"היום הגענו","p":"וַאן נִי מָא תְּנְג לֵאוּ"},{"id":"B1-36","c":"c1","t":"Klap baan","h":"חוזרים הביתה","p":"קְלַאפּ בָּאן"},{"id":"S-talk-45","c":"c1","t":"Mai-wai-laew!","h":"נמאס לי!","p":"מַאי-וַאי-לֵאוּ!"},{"id":"S-talk-4","c":"c1","t":"Fan dee na khrap","h":"לילה טוב / חלומות טובים","p":"פַאן דִי נָה כְּרָאפּ"},{"id":"S-talk-32","c":"c1","t":"Phom phut len khrap","h":"אני סתם צוחק","p":"פּוֹם פּוּט לֶן כְּרָאפּ"},{"id":"S-talk-1","c":"c1","t":"Gin khao reu yang khrap?","h":"אכלת כבר? (ברכת שלום יומיומית)","p":"גִּין כָּאוּ רֶאוּ יַאנְג כְּרָאפּ?"},{"id":"S-talk-44","c":"c1","t":"A-rai-wa?","h":"מה נסגר? / מה הקטע?","p":"אָ-רַאי-וָּה?","n":"רק עם חברים – לא מנומס"},{"id":"B1-31","c":"c1","t":"Athit thi laew","h":"לפני שבוע","p":"אָא תִּיט טִי לֵאוּ"},{"id":"S-talk-19","c":"c1","t":"Nee phan-ra-ya khong phom khrap","h":"זו אשתי","p":"נִי פַאן-רָה-יָה כּוֹנְג פּוֹם כְּרָאפּ"},{"id":"B1-23","c":"c1","t":"Muea wan","h":"אתמול","p":"מְוּאַה וַאן"},{"id":"S-talk-2","c":"c1","t":"Gin khao laew khrap, khop khun khrap","h":"כבר אכלנו עכשיו, תודה","p":"גִּין כָּאוּ לֵאוּ כְּרָאפּ, כּוֹפּ קוּן כְּרָאפּ"},{"id":"B1-30","c":"c1","t":"Song wan thi laew","h":"לפני יומיים","p":"סוֹנְג וַאן טִי לֵאוּ"},{"id":"S-food-11","c":"c2","t":"An-nee reu an-nee, an-nai dee kwa?","h":"זה או זה, איזה יותר טוב?","p":"אָן-נִי רִי אָן-נִי, אָן-נַאי דִי קְוָוא?"},{"id":"B1-55","c":"c2","t":"Pla mai ao nang","h":"דג ללא עור","p":"פְּלָא מַאי אָאוּ נַאנְג"},{"id":"B2-77","c":"c2","t":"Khao-pode ron","h":"תירס חם","p":"קָאוֹ-פּוֹט רוֹן"},{"id":"B2-38","c":"c2","t":"Mee thee sam-rap hok khon mai?","h":"יש לכם מקום ל-6 אנשים?","p":"מִי תִּי סַאם-רַאפּ הוֹק קוֹן מַאי?"},{"id":"S-food-29","c":"c2","t":"Haeng","h":"יבש (ללא מרק)","p":"הֶנְג"},{"id":"S-food-43","c":"c2","t":"Phak-kaat","h":"חסה","p":"פָאק-קָאט"},{"id":"B2-43","c":"c2","t":"Ron","h":"מנה חמה","p":"רוֹן"},{"id":"B1-50","c":"c2","t":"Gin laew","h":"כבר אכלנו","p":"גִין לֵאוּ"},{"id":"B2-58","c":"c2","t":"Mai waan maak","h":"לא מתוק מדי","p":"מָאי וָאן מָאק"},{"id":"S-food-33","c":"c2","t":"Taeng-mo","h":"אבטיח","p":"תֶּנְג-מוֹ"},{"id":"S-food-7","c":"c2","t":"An-nai nae-nam / a-roy thee-sut khrap?","h":"מה הכי מומלץ / טעים כאן?","p":"אָן-נַאי נֶה-נָאם / אָ-רוֹי תִּי-סוּט כְּרָאפּ?"},{"id":"S-food-27","c":"c2","t":"Ba-mee","h":"אטריות ביצים","p":"בָּא-מִי"},{"id":"S-food-49","c":"c2","t":"Nam-plao nueng khuat khrap","h":"בקבוק מים מינרלים אחד","p":"נָאם-פְּלָאוּ נִינְג כּוּאַט כְּרָאפּ"},{"id":"S-food-32","c":"c2","t":"Sa-pa-rot","h":"אננס","p":"סַפּ-פַּה-רוֹט"},{"id":"S-food-41","c":"c2","t":"Taeng-kwa","h":"מלפפון","p":"תֶּנְג-כְּוָוא"},{"id":"B2-34","c":"c2","t":"Check bin","h":"חשבון בבקשה","p":"צֶ'ק בִּין"},{"id":"S-food-44","c":"c2","t":"Phrik","h":"פלפל חריף","p":"פְרִיק"},{"id":"S-food-65","c":"c2","t":"A-roy maak khrap!","h":"טעים מאוד!","p":"אָ-רוֹי מָאק כְּרָאפּ!"},{"id":"S-food-16","c":"c2","t":"Mai gin moo khrap","h":"אני לא אוכל חזיר","p":"מַאי גִין מוּ כְּרָאפּ"},{"id":"S-food-62","c":"c2","t":"Khor kluea noi dai mai khrap?","h":"אפשר לקבל מלח?","p":"כּוֹ קְלוּאַה נוֹי דָאי מַאי כְּרָאפּ?"},{"id":"S-food-15","c":"c2","t":"Mai sai...","h":"בלי לשים...","p":"מַאי סַאי..."},{"id":"S-food-61","c":"c2","t":"Ao blue margarita nueng gaew khrap","h":"אני רוצה מרגריטה כחולה (כוס אחת)","p":"אָאוּ בְּלוּ מַרְגָרִיטָה נִינְג גֶאוּ כְּרָאפּ"},{"id":"B1-56","c":"c2","t":"Mai ao nang","h":"ללא עור","p":"מַאי אָאוּ נַאנְג"},{"id":"B1-54","c":"c2","t":"Pla","h":"דג","p":"פְּלָא"},{"id":"B1-53","c":"c2","t":"Mee khing mai?","h":"יש פה ג׳ינג׳ר?","p":"מִי קִינְג מַאי?"},{"id":"S-food-55","c":"c2","t":"Gluay-melon pun mai sai nom","h":"שייק בננה מלון בלי חלב","p":"גְלוּאַי-מֶלוֹן פַּאן מַאי סַאי נוֹם"},{"id":"S-food-31","c":"c2","t":"Mee sa-pa-rot look lek mai khrap?","h":"יש לכם אננס קטן?","p":"מִי סַפּ-פַּה-רוֹט לוּק לֶק מַאי כְּרָאפּ?"},{"id":"S-food-37","c":"c2","t":"Som-o","h":"פומלה","p":"סוֹם-אוֹ"},{"id":"S-food-46","c":"c2","t":"Khao-pode ron sai noey","h":"תירס חם עם חמאה","p":"כָּאוּ-פּוֹט רוֹן סַאי נֶאוֹי"},{"id":"S-food-59","c":"c2","t":"Mai sai nam-dtaan loey khrap","h":"אל תשים סוכר בכלל","p":"מַאי סַאי נָאם-דְטָאן לֹוי כְּרָאפּ"},{"id":"N-1","c":"c2","t":"Phom pae tua-li-song khrap","h":"אני אלרגי לבוטנים","p":"פּוֹם פֶּה טוּאַ-לִי-סוֹנְג כְּרָאפּ","n":"אלרגיה אמיתית? הראה כרטיס מודפס בכתב תאילנדי","r":1},{"id":"S-food-13","c":"c2","t":"Mee a-haan mang-sa-wi-rat mai khrap?","h":"יש לכם אוכל צמחוני?","p":"מִי אָ-הָאן מַנְג-סָה-וִירַט מַאי כְּרָאפּ?"},{"id":"B2-50","c":"c2","t":"Cha yen","h":"תה תאילנדי קר","p":"צָ'ה יֶן"},{"id":"B2-51","c":"c2","t":"Oliang","h":"קפה שחור קר","p":"אוֹ-לִיאַנְג"},{"id":"S-food-36","c":"c2","t":"Ma-prao","h":"קוקוס","p":"מָה-פְרָאוּ"},{"id":"S-food-23","c":"c2","t":"Ao a-haan ron-ron na khrap","h":"בבקשה שהאוכל יהיה חם","p":"אָאוּ אָ-הָאן רוֹן-רוֹן נָה כְּרָאפּ"},{"id":"S-food-21","c":"c2","t":"Phom ao phet maak khrap","h":"אני רוצה חריף מאוד","p":"פּוֹם אָאוּ פֶט מָאק כְּרָאפּ"},{"id":"B1-61","c":"c2","t":"Han baep nee noi","h":"תפרוס לי ככה","p":"הַאן בֶּפּ נִי נוֹי"},{"id":"S-food-50","c":"c2","t":"Nam kaeng","h":"קרח","p":"נָאם קֶנְג"},{"id":"S-food-38","c":"c2","t":"Farang","h":"גויאבה","p":"פָא-רָאנְג"},{"id":"S-food-6","c":"c2","t":"Mee menu khong-waan mai khrap?","h":"יש תפריט קינוחים?","p":"מִי מֶנוּ כּוֹנְג-וָאן מַאי כְּרָאפּ?"},{"id":"B2-59","c":"c2","t":"Pen nam-som","h":"על בסיס תפוזים","p":"פֶּן נָאם-סוֹם"},{"id":"S-food-56","c":"c2","t":"Sai nom","h":"עם חלב","p":"סַאי נוֹם"},{"id":"S-food-28","c":"c2","t":"Nam","h":"עם מרק (רטוב)","p":"נָאם"},{"id":"S-food-57","c":"c2","t":"Mai sai nom","h":"בלי חלב","p":"מַאי סַאי נוֹם"},{"id":"S-food-47","c":"c2","t":"Khao niao mamuang","h":"מנגו סטיקי רייס","p":"כָּאוּ נִי-אָוּ מָה-מוּאַנְג"},{"id":"S-food-14","c":"c2","t":"Mang-sa-wi-rat","h":"צמחוני","p":"מַנְג-סָה וִירַט"},{"id":"S-food-52","c":"c2","t":"Taeng-mo pun","h":"שייק אבטיח","p":"תֶּנְג-מוֹ פַּאן"},{"id":"B1-57","c":"c2","t":"Sot mai?","h":"זה טרי?","p":"סוֹט מַאי?"},{"id":"S-food-39","c":"c2","t":"Chompoo","h":"תפוח מים","p":"צ'וֹמְפּוּ"},{"id":"S-food-9","c":"c2","t":"Phom ao an mai / sot-sot khrap","h":"אני רוצה חדש / טרי","p":"פּוֹם אָאוּ אָן מַאי / סוֹט-סוֹט כְּרָאפּ"},{"id":"B2-49","c":"c2","t":"Nam plao","h":"מים מינרלים","p":"נָאם פְּלָאוּ"},{"id":"S-food-42","c":"c2","t":"Hua-hom","h":"בצל","p":"הוּאַה-הוֹם"},{"id":"S-food-34","c":"c2","t":"Ma-muang","h":"מנגו","p":"מָה-מוּאַנְג"},{"id":"S-food-26","c":"c2","t":"Sen yai","h":"אטריות אורז רחבות","p":"סֶן יַאי"},{"id":"S-food-17","c":"c2","t":"Mai gin goong khrap","h":"אני לא אוכל שרימפס","p":"מַאי גִין קוּנְג כְּרָאפּ"},{"id":"B1-59","c":"c2","t":"Ao pla sea bream nueng tua","h":"אני רוצה דניס אחד","p":"אָאוּ פְּלָא סִי בְּרִים נִינְג טוּאַ"},{"id":"S-food-60","c":"c2","t":"Cha ron sai bai sa-ra-nae nueng gaew khrap","h":"כוס תה עם נענע","p":"צָ'ה רוֹן סַאי בַּאי סָה-רָה-נֶה נִינְג גֶאוּ כְּרָאפּ"},{"id":"S-food-18","c":"c2","t":"Mai ao moo lae a-haan thalay khrap","h":"אני לא אוכל חזיר ופירות ים","p":"מַאי אָאוּ מוּ לֶה אָ-הָאן תָּה-לֶה כְּרָאפּ"},{"id":"S-food-63","c":"c2","t":"Khor kra-dat-thet-chu noi dai mai khrap?","h":"אפשר לקבל מפית? / מגבון?","p":"כּוֹ קְרָה-דָאט-תִּי-צ'וּ נוֹי דָאי מַאי כְּרָאפּ?"},{"id":"B1-51","c":"c2","t":"Duem laew","h":"כבר שתינו","p":"דּוּאֶם לֵאוּ"},{"id":"S-food-35","c":"c2","t":"Gluay","h":"בננה","p":"גְלוּאַי"},{"id":"S-food-20","c":"c2","t":"Sos yaak","h":"רוטב בצד","p":"סוֹס יָאק"},{"id":"B1-60","c":"c2","t":"Ao salmon nueng chin, mai ao nang","h":"סלמון אחד ללא עור","p":"אָאוּ סֶלְמוֹן נִינְג צ׳ִין, מַאי אָאוּ נַאנְג"},{"id":"S-food-48","c":"c2","t":"Ao i-dtim ma-prao nueng an khrap","h":"אני רוצה גלידת קוקוס אחת","p":"אָאוּ אָאי-דְטִים מָה-פְרָאוּ נִינְג אָן כְּרָאפּ"},{"id":"S-food-22","c":"c2","t":"Mai phet loey khrap","h":"לא חריף בכלל","p":"מַאי פֶט לֹוי כְּרָאפּ"},{"id":"S-food-53","c":"c2","t":"Mamuang pun","h":"שייק מנגו","p":"מָה-מוּאַנְג פַּאן"},{"id":"S-food-5","c":"c2","t":"Mee menu cocktail mai khrap?","h":"יש לכם תפריט קוקטיילים?","p":"מִי מֶנוּ קוֹקְטֵייל מַאי כְּרָאפּ?"},{"id":"S-food-25","c":"c2","t":"Sen lek","h":"אטריות אורז דקות","p":"סֶן לֶק"},{"id":"S-food-0","c":"c2","t":"Mee thee sam-rap song khon mai khrap?","h":"יש לכם מקום ל-2 אנשים?","p":"מִי תִּי סַאם-רַאפּ סוֹנְג קוֹן מַאי כְּרָאפּ?"},{"id":"S-food-8","c":"c2","t":"Phom ao...","h":"אני רוצה...","p":"פּוֹם אָאוּ..."},{"id":"S-food-40","c":"c2","t":"Ma-khua-thet","h":"עגבנייה","p":"מָה-כּוּאַה-תֵ'ת"},{"id":"S-food-54","c":"c2","t":"Nam som pun","h":"שייק תפוזים","p":"נָאם סוֹם פַּאן"},{"id":"S-food-2","c":"c2","t":"Nang thee-nee dai mai khrap?","h":"אפשר לשבת כאן?","p":"נָאנְג תִּי-נִי דָאי מַאי כְּרָאפּ?"},{"id":"B2-35","c":"c2","t":"A-roy maak mai khrap?","h":"זה טעים מאוד, נכון?","p":"אֲרוֹי מָאק מַאי קְרָאפּ?"},{"id":"S-food-30","c":"c2","t":"Look chin","h":"כדורי בשר (תוספת)","p":"לוּק צִ'ין"},{"id":"S-food-12","c":"c2","t":"An-nee doo mai dee khrap","h":"זה לא נראה טוב","p":"אָן-נִי דוּ מַאי דִי כְּרָאפּ"},{"id":"S-food-51","c":"c2","t":"Ao coke zero song kra-bpong khrap","h":"אני רוצה 2 קולה זירו","p":"אָאוּ קוֹק זִירוֹ סוֹנְג קְרָה-בּוֹנְג כְּרָאפּ"},{"id":"B2-52","c":"c2","t":"Nam lam yai","h":"מי פרי הלונגן","p":"נָאם לַאם יַאי"},{"id":"S-numbers-20","c":"c3","t":"Yee-sip-song","h":"22 (עשרים ושתיים)","p":"יִי-סִיפּ-סוֹנְג"},{"id":"S-numbers-25","c":"c3","t":"Jet-sip","h":"70 (שבעים)","p":"גֶ'ט-סִיפּ"},{"id":"S-numbers-8","c":"c3","t":"Hok","h":"6 (שש)","p":"הוֹק"},{"id":"S-numbers-28","c":"c3","t":"Nueng-roi","h":"100 (מאה)","p":"נִינְג-רוֹי"},{"id":"S-numbers-14","c":"c3","t":"Sip-song","h":"12 (שתים עשרה)","p":"סִיפּ-סוֹנְג"},{"id":"S-numbers-5","c":"c3","t":"Saam","h":"3 (שלוש)","p":"סָאם"},{"id":"S-numbers-45","c":"c3","t":"See tao","h":"צבע אפור","p":"סִי טָאו"},{"id":"S-numbers-35","c":"c3","t":"Saam-phan","h":"3,000 (שלושת אלפים)","p":"סָאם-פָּאן"},{"id":"S-numbers-13","c":"c3","t":"Sip-et","h":"11 (אחת עשרה)","p":"סִיפּ-אֶט"},{"id":"S-numbers-39","c":"c3","t":"See khao","h":"צבע לבן","p":"סִי כָּאו"},{"id":"S-numbers-40","c":"c3","t":"See daeng","h":"צבע אדום","p":"סִי דֶנְג"},{"id":"S-numbers-47","c":"c3","t":"Yai","h":"גדול","p":"יַאי"},{"id":"S-numbers-11","c":"c3","t":"Gao","h":"9 (תשע)","p":"קָאוֹ","n":"טון יורד – שונה מ'ישן'"},{"id":"S-numbers-6","c":"c3","t":"See","h":"4 (ארבע)","p":"סִי"},{"id":"S-numbers-21","c":"c3","t":"Saam-sip","h":"30 (שלושים)","p":"סָאם-סִיפּ"},{"id":"S-numbers-36","c":"c3","t":"Haa-phan","h":"5,000 (חמשת אלפים)","p":"הָא-פָּאן"},{"id":"B1-75","c":"c3","t":"Yu yu fon ko tok","h":"פתאום יורד גשם","p":"יוּ יוּ פוֹן גוֹ טוֹק"},{"id":"S-numbers-50","c":"c3","t":"Bao","h":"חלש","p":"בָּאוֹ"},{"id":"S-numbers-17","c":"c3","t":"Sip-haa","h":"15 (חמש עשרה)","p":"סִיפּ-הָא"},{"id":"S-numbers-1","c":"c3","t":"Song chin / song an","h":"2 יחידות","p":"סוֹנְג צִ'ין / סוֹנְג אָן"},{"id":"S-numbers-34","c":"c3","t":"Song-phan","h":"2,000 (אלפיים)","p":"סוֹנְג-פָּאן"},{"id":"S-numbers-27","c":"c3","t":"Gao-sip","h":"90 (תשעים)","p":"קָאוֹ-סִיפּ"},{"id":"S-numbers-30","c":"c3","t":"Saam-roi","h":"300 (שלוש מאות)","p":"סָאם-רוֹי"},{"id":"S-numbers-31","c":"c3","t":"See-roi","h":"400 (ארבע מאות)","p":"סִי-רוֹי"},{"id":"S-numbers-51","c":"c3","t":"Raeng","h":"חזק","p":"רֶנְג"},{"id":"S-numbers-48","c":"c3","t":"Nid-noi","h":"קצת / מעט","p":"נִיד-נוֹי"},{"id":"S-numbers-19","c":"c3","t":"Yee-sip-et","h":"21 (עשרים ואחת)","p":"יִי-סִיפּ-אֶט"},{"id":"S-numbers-26","c":"c3","t":"Paet-sip","h":"80 (שמונים)","p":"פֶּט-סִיפּ"},{"id":"S-numbers-46","c":"c3","t":"Lek","h":"קטן","p":"לֶק"},{"id":"S-numbers-0","c":"c3","t":"Rao song khon","h":"אנחנו 2 אנשים","p":"רָאוֹ סוֹנְג קוֹן"},{"id":"S-numbers-24","c":"c3","t":"Hok-sip","h":"60 (שישים)","p":"הוֹק-סִיפּ"},{"id":"S-numbers-10","c":"c3","t":"Paet","h":"8 (שמונה)","p":"פֶּט"},{"id":"S-numbers-18","c":"c3","t":"Yee-sip","h":"20 (עשרים)","p":"יִי-סִיפּ"},{"id":"S-numbers-16","c":"c3","t":"Sip-see","h":"14 (ארבע עשרה)","p":"סִיפּ-סִי"},{"id":"S-numbers-44","c":"c3","t":"See nam-ngern","h":"צבע כחול כהה","p":"סִי נָאם-נְגֶרְן"},{"id":"S-numbers-22","c":"c3","t":"See-sip","h":"40 (ארבעים)","p":"סִי-סִיפּ"},{"id":"S-numbers-12","c":"c3","t":"Sip","h":"10 (עשר)","p":"סִיפּ"},{"id":"B1-74","c":"c3","t":"Aagaat dee","h":"מזג אוויר טוב","p":"אָא גָאט דִי"},{"id":"S-numbers-23","c":"c3","t":"Haa-sip","h":"50 (חמישים)","p":"הָא-סִיפּ"},{"id":"S-numbers-15","c":"c3","t":"Sip-saam","h":"13 (שלוש עשרה)","p":"סִיפּ-סָאם"},{"id":"S-numbers-9","c":"c3","t":"Jet","h":"7 (שבע)","p":"גֶ'ט"},{"id":"S-numbers-2","c":"c3","t":"Song kilo","h":"2 קילוגרם","p":"סוֹנְג קִילוֹ"},{"id":"S-numbers-49","c":"c3","t":"Maak","h":"הרבה / מאוד","p":"מָאק"},{"id":"S-numbers-43","c":"c3","t":"See fah","h":"צבע כחול בהיר (שמיים)","p":"סִי פָא"},{"id":"S-numbers-52","c":"c3","t":"Mai","h":"חדש","p":"מַאי"},{"id":"S-numbers-29","c":"c3","t":"Song-roi","h":"200 (מאתיים)","p":"סוֹנְג-רוֹי"},{"id":"S-numbers-33","c":"c3","t":"Nueng-phan","h":"1,000 (אלף)","p":"נִינְג-פָּאן"},{"id":"S-numbers-3","c":"c3","t":"Nueng","h":"1 (אחת)","p":"נִינְג"},{"id":"S-numbers-37","c":"c3","t":"Nueng-muen","h":"10,000 (עשרת אלפים)","p":"נִינְג-מֵין"},{"id":"S-numbers-7","c":"c3","t":"Haa","h":"5 (חמש)","p":"הָא"},{"id":"S-numbers-4","c":"c3","t":"Song","h":"2 (שתיים)","p":"סוֹנְג"},{"id":"S-numbers-32","c":"c3","t":"Haa-roi","h":"500 (חמש מאות)","p":"הָא-רוֹי"},{"id":"S-numbers-53","c":"c3","t":"Gao","h":"ישן (לחפצים)","p":"גָאוֹ","n":"טון נמוך – שונה מ'9'"},{"id":"B1-12","c":"c3","t":"Phom ruu jak tua lek","h":"אני יודע מספרים","p":"פּוֹם רוּ ג׳ַאק טוּאַ לֵק"},{"id":"S-numbers-42","c":"c3","t":"See luaeng","h":"צבע צהוב","p":"סִי לֻוּאַנְג"},{"id":"S-numbers-41","c":"c3","t":"See khiao","h":"צבע ירוק","p":"סִי כִּי-אוּ"},{"id":"S-numbers-38","c":"c3","t":"See dam","h":"צבע שחור","p":"סִי דַאם"},{"id":"S-logistics-9","c":"c4","t":"Yut thee-nee khrap","h":"עצור כאן","p":"יוּט תִּי-נִי כְּרָאפּ"},{"id":"B1-70","c":"c4","t":"Puat mueai","h":"שריר תפוס","p":"פּוּאַט מוּאַי"},{"id":"S-logistics-17","c":"c4","t":"Phom yak chao motobike khrap","h":"אני רוצה לשכור אופנוע","p":"פּוֹם יָאק צָ'אוֹ מוֹטוֹ-בַּאיְק כְּרָאפּ"},{"id":"S-logistics-23","c":"c4","t":"Khor ra-kha pi-set / ra-kha dee khrap","h":"תעשה לי מחיר מיוחד / הוגן","p":"כּוֹ רָא-כָּא פִּי-סֶט / רָא-כָּא דִי כְּרָאפּ"},{"id":"S-logistics-46","c":"c4","t":"Rong-paya-baan","h":"בית חולים","p":"רוֹנְג-פָּיָה-בָּאן"},{"id":"S-logistics-8","c":"c4","t":"Liao sai","h":"פנה שמאלה","p":"לִי-אוֹ סַאי"},{"id":"S-logistics-45","c":"c4","t":"Mor","h":"רופא","p":"מוֹר"},{"id":"S-logistics-18","c":"c4","t":"Ra-kha wan la thao-rai khrap?","h":"מה המחיר ליום?","p":"רָא-כָּא וַואן לָה תַּאוֹ-רַאי כְּרָאפּ?"},{"id":"B2-98","c":"c4","t":"Tee-nee mee... khai mai?","h":"אפשר למצוא/לקנות כאן...?","p":"תִּי-נִי מִי... קָאי מַאי?"},{"id":"S-logistics-30","c":"c4","t":"Chuay tham-khwam-sa-ad hong saam-soon-hok noi dai mai khrap?","h":"אפשר לנקות את חדר 306?","p":"צ'וּאַי תַּאם-כְּוָואם-סָה-אָד הוֹנְג סָאם-סוּן-הוֹק נוֹי דָאי מַאי כְּרָאפּ?"},{"id":"B1-44","c":"c4","t":"Rot","h":"רכב","p":"רוֹט"},{"id":"S-logistics-15","c":"c4","t":"Rew-rew","h":"מהר מהר","p":"רֶאוּ-רֶאוּ"},{"id":"S-logistics-33","c":"c4","t":"Eek gee chua-mong set khrap?","h":"עוד כמה שעות זה מוכן?","p":"אִיק קִי צ'וּאַה-מוֹנְג סֶט כְּרָאפּ?"},{"id":"B1-45","c":"c4","t":"Khap rot","h":"לנהוג ברכב","p":"קַאפּ רוֹט"},{"id":"S-logistics-42","c":"c4","t":"Jep / puat thee-nee khrap","h":"כאן כואב לי","p":"גֶ'פּ / פּוּאַט תִּי-נִי כְּרָאפּ"},{"id":"S-logistics-19","c":"c4","t":"Thao-rai khrap?","h":"כמה עולה?","p":"תָּאוֹ-רַאי כְּרָאפּ?"},{"id":"S-logistics-36","c":"c4","t":"Thee-nee mee dtoo ATM thee-nai khrap?","h":"איפה יש כספומט?","p":"תִּי-נִי מִי דְטוּ ATM תִּי-נַאי כְּרָאפּ?"},{"id":"S-logistics-26","c":"c4","t":"Phom ao an-nee duay","h":"אני אקח גם את זה","p":"פּוֹם אָאוּ אָן-נִי דּוּאַי"},{"id":"S-logistics-34","c":"c4","t":"Set laew reu yang khrap?","h":"האם זה מוכן / הסתיים?","p":"סֶט לֵאוּ רֶאוּ יַאנְג כְּרָאפּ?"},{"id":"S-logistics-31","c":"c4","t":"Hong sa-ad","h":"חדר נקי","p":"הוֹנְג סָה-אָד"},{"id":"S-logistics-21","c":"c4","t":"Phaeng pai khrap","h":"זה יקר מדי","p":"פֶּנְג פָּאי כְּרָאפּ"},{"id":"B1-14","c":"c4","t":"Samrap phu ying","h":"לאישה","p":"סַם רַאפּ פּוּ יִינְג"},{"id":"B1-6","c":"c4","t":"Hai duu noi","h":"תראה לי","p":"הַאי דוּ נוֹי"},{"id":"S-logistics-29","c":"c4","t":"Rong-raem","h":"מלון","p":"רוֹנְג-רֶם"},{"id":"B1-48","c":"c4","t":"Jot thi hong nam klai klai noi","h":"תעצור בשירותים הקרובים","p":"ג׳וֹט טִי הוֹנְג נָאם קְלַאי קְלַאי נוֹי"},{"id":"S-logistics-24","c":"c4","t":"Ao grade dee thee-soot khrap","h":"אני רוצה את הגרסה הכי איכותית","p":"אָאוּ גְרֵייד דִי תִּי-סוּט כְּרָאפּ"},{"id":"B2-94","c":"c4","t":"Doo choey-choey","h":"אני רק מסתכל (בלי לחץ)","p":"דוּ צֶ'אִי-צֶ'אִי"},{"id":"S-logistics-28","c":"c4","t":"Mai pen rai, mee raan eun","h":"לא חשוב, יש עוד חנויות","p":"מַאי פֶּן רַאי, מִי רָאן אֶן"},{"id":"S-logistics-27","c":"c4","t":"Mai tong ngen-ton khrap","h":"לא צריך עודף (טיפ)","p":"מַאי טוֹנְג נְגֶן-טוֹן כְּרָאפּ"},{"id":"S-logistics-52","c":"c4","t":"Kha buam","h":"הרגל נפוחה / נפיחות","p":"כָא בּוּאַם"},{"id":"S-logistics-40","c":"c4","t":"Nuad sa-baay, mai pen rai khrap","h":"זה נעים, הכל בסדר","p":"נוּאַד סָה-בַּאי, מַאי פֶּן רַאי כְּרָאפּ"},{"id":"S-logistics-25","c":"c4","t":"An-nee khong-jing reu khong-plom?","h":"זה אמיתי או חיקוי?","p":"אָן-נִי כּוֹנְג-גִ'ינְג רִי כּוֹנְג-פְּלוֹם?"},{"id":"S-logistics-16","c":"c4","t":"Song khon thao-rai khrap?","h":"כמה עולה ל-2 אנשים?","p":"סוֹנְג קוֹן תַּאוֹ-רַאי כְּרָאפּ?"},{"id":"B1-63","c":"c4","t":"Rakha yutti tham","h":"זה מחיר הוגן","p":"רָא קָא יוּט טִי טַאם"},{"id":"B1-46","c":"c4","t":"Khon khap rot","h":"נהג","p":"קוֹן קַאפּ רוֹט"},{"id":"S-logistics-1","c":"c4","t":"Pai MBK khrap","h":"סע ל-MBK","p":"פָּאי MBK כְּרָאפּ"},{"id":"S-logistics-47","c":"c4","t":"Raan-khai-ya","h":"בית מרקחת","p":"רָאן-כָּאי-יָא"},{"id":"S-logistics-35","c":"c4","t":"Hong-nam yuu thee-nai khrap?","h":"איפה השירותים?","p":"הוֹנְג-נָאם יוּ תִּי-נַאי כְּרָאפּ?"},{"id":"S-logistics-22","c":"c4","t":"Lot noi dai mai khrap?","h":"תוכל לעשות הנחה קטנה?","p":"לוֹט נוֹי דָאי מַאי כְּרָאפּ?"},{"id":"S-logistics-2","c":"c4","t":"Tha jur 7-eleven jort duay na khrap","h":"תעצור בדרך אם תמצא סבן אילבן","p":"תָּא גֶ'ר סֶבֶן-אִילֶבֶן ג'וֹרְט דּוּאַי נָה כְּרָאפּ"},{"id":"S-logistics-43","c":"c4","t":"Puat","h":"כאב פנימי (בטן/ראש)","p":"פּוּאַט"},{"id":"S-logistics-32","c":"c4","t":"Mee pha dtong sak khrap","h":"יש לי כביסה לעשות","p":"מִי פָא דְטָנְג סַאק כְּרָאפּ"},{"id":"B1-67","c":"c4","t":"Phom nao","h":"קר לי","p":"פּוֹם נָאוּ"},{"id":"S-logistics-4","c":"c4","t":"Thee-nee ron maak, poet air raeng noi khrap","h":"ממש חם כאן (תגביר מזגן)","p":"תִּי-נִי רוֹן מָאק, פֶּרְט אֶר רֶנְג נוֹי כְּרָאפּ"},{"id":"B1-62","c":"c4","t":"Ao baep nee nueng an","h":"אני רוצה אחד כזה","p":"אָאוּ בֶּפּ נִי נִינְג אַנ"},{"id":"B2-88","c":"c4","t":"Hok khon thao-rai?","h":"כמה עולה ל-6 אנשים?","p":"הוֹק קוֹן תַּאוֹ-רַאי?"},{"id":"S-logistics-49","c":"c4","t":"Ya-mong","h":"טייגר באם","p":"יָא-מוֹנְג"},{"id":"B2-90","c":"c4","t":"Sanam bin","h":"שדה תעופה","p":"סָנָאם בִּין"},{"id":"B1-47","c":"c4","t":"Khon khap taxi","h":"נהג מונית","p":"קוֹן קַאפּ טַקְסִי"},{"id":"S-logistics-37","c":"c4","t":"Khun nuad hai phom mai khrap?","h":"את עושה לי מסאז'?","p":"קוּן נוּאַד הָאי פּוֹם מַאי כְּרָאפּ?"},{"id":"B1-71","c":"c4","t":"Phom mai sabai","h":"לא מרגיש טוב","p":"פּוֹם מַאי סַבָּאי"},{"id":"S-logistics-12","c":"c4","t":"Glai","h":"רחוק","p":"גְלַאי","n":"טון אמצעי – שונה מ'קרוב'"},{"id":"S-logistics-7","c":"c4","t":"Liao kwa","h":"פנה ימינה","p":"לִי-אוֹ קְוָוא"},{"id":"B2-110","c":"c4","t":"Wi-fi free mai?","h":"ווי פיי חינם?","p":"וַאי-פַאי פְרִי מַאי?"},{"id":"B2-100","c":"c4","t":"Paek","h":"חבילה / מארז","p":"פֶּק"},{"id":"B2-92","c":"c4","t":"Phom yak chao ruea","h":"אני רוצה להשכיר סירה","p":"פּוֹם יָאק צָ'אוֹ רוּאַה","r":1},{"id":"S-logistics-14","c":"c4","t":"Cha-cha noi khrap","h":"סע לאט (תאט קצת)","p":"צָ'א-צָ'א נוֹי כְּרָאפּ"},{"id":"B2-97","c":"c4","t":"Mee... mai?","h":"יש לכם...?","p":"מִי... מַאי?"},{"id":"S-logistics-10","c":"c4","t":"Jort thee-nee dai mai khrap?","h":"אפשר לחנות כאן?","p":"ג'וֹרְט תִּי-נִי דָאי מַאי כְּרָאפּ?"},{"id":"S-logistics-39","c":"c4","t":"Nuad bao-bao, phom mai chop raeng-raeng khrap","h":"תעשי חלש, אני לא אוהב חזק","p":"נוּאַד בָּאוֹ-בָּאוֹ, פּוֹם מַאי צ'וֹפּ רֶנְג-רֶנְג כְּרָאפּ"},{"id":"B1-73","c":"c4","t":"Bao bao noi","h":"תעשי בעדינות","p":"בָּאוּ בָּאוּ נוֹי"},{"id":"B1-13","c":"c4","t":"Samrap phu chai","h":"לגבר","p":"סַם רַאפּ פּוּ צ׳ַאי"},{"id":"B1-68","c":"c4","t":"Phom ron","h":"חם לי","p":"פּוֹם רוֹן"},{"id":"S-logistics-44","c":"c4","t":"Jep","h":"כואב מפציעה / חתך / מכה","p":"גֶ'פּ"},{"id":"S-logistics-13","c":"c4","t":"Klai-klai","h":"קרוב / ליד","p":"קְלַאי-קְלַאי","n":"טון יורד – שונה מ'רחוק'"},{"id":"S-logistics-3","c":"c4","t":"Thee-nee nao maak, bao air noi khrap","h":"ממש קר כאן (תחליש מזגן)","p":"תִּי-נִי נָאוּ מָאק, בָּאוֹ אֶר נוֹי כְּרָאפּ"},{"id":"B2-93","c":"c4","t":"Nai","h":"בתוך / בפנים","p":"נַאי"},{"id":"S-logistics-6","c":"c4","t":"Trong pai","h":"סע ישר","p":"דְרוֹנְג פַּאי"},{"id":"B2-86","c":"c4","t":"Poet miter","h":"תפעיל מונה","p":"פֶּרְט מִי-טֶר"},{"id":"B1-66","c":"c4","t":"Mai tong thon, hai tip loei","h":"לא צריך עודף, זה טיפ","p":"מַאי טוֹנְג טוֹן, הַאי טִיפּ לֶאי"},{"id":"S-logistics-0","c":"c4","t":"Khun pen khon-khap bolt chai mai khrap?","h":"אתה הנהג של Bolt?","p":"קוּן פֶּן קוֹן-כַּאפּ Bolt צַ'אי מַאי כְּרָאפּ?"},{"id":"S-logistics-53","c":"c4","t":"Khor hai haai vai-vai na khrap","h":"תרגיש טוב / רפואה שלמה","p":"כּוֹ הָאי הָאי וַאי-וַאי נָה כְּרָאפּ"},{"id":"B2-89","c":"c4","t":"Tua hok bai thao-rai?","h":"כמה עולים 6 כרטיסים?","p":"תּוּאַה הוֹק בַּאי תַּאוֹ-רַאי?"},{"id":"B2-111","c":"c4","t":"Ngoen sot thao-nan mai?","h":"מזומן בלבד?","p":"נְגֶרְן סוֹט תָּאוֹ-נָאן מַאי?","r":1},{"id":"B1-65","c":"c4","t":"Nee tip hai khun","h":"זה טיפ בשבילך","p":"נִי טִיפּ הַאי קוּן"},{"id":"S-hr-21","c":"c5","t":"Khon-nee khon-khap rot khong khun khrap","h":"זה הנהג שלכם","p":"קוֹן-נִי קוֹן-כַּאפּ רוֹט כּוֹנְג קוּן כְּרָאפּ"},{"id":"S-hr-11","c":"c5","t":"Rao rhor took-khon maa khrob khrap","h":"אנחנו מחכים שכולם יגיעו","p":"רָאוֹ רוֹ תּוּק-קוֹן מָא כְּרוֹב כְּרָאפּ"},{"id":"S-hr-0","c":"c5","t":"Sawatdee khrap, khun maa jaak muang thai chai mai?","h":"היי, אתה מגיע מתאילנד?","p":"סָאוָּאדִי כְּרָאפּ, קוּן מָא גָ'אק מוּאַנְג תָּאי צַ'אי מַאי?"},{"id":"S-hr-18","c":"c5","t":"Phom dtong tai roop ek-ka-san khrap","h":"אני צריך לצלם את המסמכים","p":"פּוֹם דְטָנְג תָּאי רוּפּ אֵק-קָא-סָאן כְּרָאפּ"},{"id":"S-hr-14","c":"c5","t":"Tawn-nee pai tham pra-kan sook-kha-phap khrap","h":"עכשיו הולכים לעשות ביטוח רפואי","p":"טוֹן-נִי פָּאי תַּאם פְּרָא-קַאן סוּק-כָּה-פָאפּ כְּרָאפּ"},{"id":"S-hr-7","c":"c5","t":"Yin dee thee dai roo-jak took-khon khrap","h":"נעים להכיר אתכם","p":"יִין דִי תִּי דַאי רוּ-גָ'אק תּוּק-קוֹן כְּרָאפּ"},{"id":"S-hr-19","c":"c5","t":"Set laew, khuen rot bus pai thee-phak khrap","h":"כשנסיים, תעלו על האוטובוס למגורים","p":"סֶט לֵאוּ, כִּין רוֹט-בַּאס פָּאי תִּי-פַּאק כְּרָאפּ"},{"id":"S-hr-16","c":"c5","t":"Ao ek-ka-san gaan-phaet lae passport awk maa khrap","h":"תוציא מסמכים רפואיים ודרכון","p":"אָאוּ אֵק-קָא-סָאן גָאן-פֶּט לֶה פָּאס-פּוֹרְט אוֹק מָא כְּרָאפּ"},{"id":"S-hr-1","c":"c5","t":"Yin dee tawn rup suu prathet israel khrap","h":"ברוכים הבאים לישראל","p":"יִין דִי טוֹן רַאפּ סוּ פְּרָאתֶט יִשְׂרָאֵל כְּרָאפּ"},{"id":"S-hr-12","c":"c5","t":"Tawn-nee pai poet banchi khrap","h":"עכשיו הולכים לעשות חשבון בנק","p":"טוֹן-נִי פָּאי פֶּרְט בַּאנְ-צִ'י כְּרָאפּ"},{"id":"S-hr-17","c":"c5","t":"Soop boo-ree thee-noon dai khrap","h":"אתם יכולים לעשן שם","p":"סוּפּ בּוּ-רִי תִּי-נוּן דָאי כְּרָאפּ"},{"id":"S-hr-15","c":"c5","t":"Nang thee-nee khrap","h":"שב פה","p":"נָאנְג תִּי-נִי כְּרָאפּ"},{"id":"S-hr-9","c":"c5","t":"Hong-nam yuu thee-nee khrap","h":"יש כאן שירותים","p":"הוֹנְג-נָאם יוּ תִּי-נִי כְּרָאפּ"},{"id":"S-hr-4","c":"c5","t":"Khor doo bat noi khrap","h":"תראה לי את הכרטיס / התעודה שלך","p":"כּוֹ דוּ בַּאט נוֹי כְּרָאפּ"},{"id":"S-hr-23","c":"c5","t":"Took-khon mee kra-pao khrob mai khrap?","h":"לכולם יש את כל המזוודות?","p":"תּוּק-קוֹן מִי קְרָה-פָּאוּ כְּרוֹב מַאי כְּרָאפּ?"},{"id":"S-hr-25","c":"c5","t":"Mai tong huang, took-yaang riap-roy khrap","h":"אל תדאגו, הכל בסדר","p":"מַאי טוֹנְג הוּאַנְג, תּוּק-יָאנְג רִיאַפּ-רוֹי כְּרָאפּ"},{"id":"S-hr-10","c":"c5","t":"Thee-nee mee thee laek ngern khrap","h":"יש כאן צ'אנג' / המרת כסף","p":"תִּי-נִי מִי תִּי לֶק נְגֶרְן כְּרָאפּ"},{"id":"S-hr-20","c":"c5","t":"Phrung-nee mee ob-rom khwam-bplot-phai khrap","h":"מחר יש הדרכת בטיחות","p":"פְּרוּנְג-נִי מִי אוֹבּ-רוֹם כְּוָואם-פְּלוֹט-פַאי כְּרָאפּ"},{"id":"S-hr-8","c":"c5","t":"Dern dtam phom maa khrap","h":"בואו אחריי","p":"דֶרְן דְטָאם פּוֹם מָא כְּרָאפּ"},{"id":"S-hr-6","c":"c5","t":"Phom chue lior, phom pen phoo-jat-kaan HR khrap","h":"שמי ליאור ואני מנהל כוח אדם","p":"פּוֹם שׁוּ לִיאוֹר, פּוֹם פֶּן פּוּ-גַ'אט-קָאן HR כְּרָאפּ"},{"id":"S-hr-22","c":"c5","t":"Mee khrai mai sabai mai khrap?","h":"מישהו מרגיש לא טוב? / מישהו חולה?","p":"מִי קְרַאי מַאי סַבַּאי מַאי כְּרָאפּ?"},{"id":"S-hr-13","c":"c5","t":"Tawn-nee pai tham SIM israel khrap","h":"עכשיו הולכים לעשות סים ישראלי","p":"טוֹן-נִי פָּאי תַּאם סִים יִשְׂרָאֵל כְּרָאפּ"},{"id":"S-hr-24","c":"c5","t":"Khrai set thee-nee, maa gap phom khrap","h":"מי שסיים פה, בא איתי","p":"קְרַאי סֶט תִּי-נִי, מָא גָאפּ פּוֹם כְּרָאפּ"},{"id":"S-hr-5","c":"c5","t":"Ao passport awk maa duay khrap","h":"תוציא דרכון בבקשה","p":"אָאוּ פָּאס-פּוֹרְט אוֹק מָא דּוּאַי כְּרָאפּ"}];
+const SEVEN={"sweets":[{"name":"Coconut Lava Mochi (April’s Bakery)","desc":"מוצ׳י רך עם מילוי קוקוס קרמי “לבה”. הלהיט של טיקטוק.","price":"39฿"},{"name":"Salted Egg Mochi","desc":"שילוב מושלם של מתוק ומלוח. ויראלי מאוד.","price":"35฿"},{"name":"Chocolate Mochi","desc":"מרקם פודינגי עשיר ורך. מומלץ לחובבי שוקולד.","price":"32฿"}],"beauty":[{"name":"Clear Nose BB Cream","desc":"BB קרם נגד אקנה, מעולה לעור רגיש.","price":"49฿"},{"name":"Garnier Vitamin C Serum","desc":"להבהרת כתמים, נספג במהירות.","price":"39฿"}],"spicy":[{"name":"Lay’s Mieng Kam","desc":"טעם תבלין תאילנדי (מתוק-חריף).","price":"35฿"},{"name":"Mama Green Curry Ramen","desc":"חריף וצמחוני.","price":"22฿"}],"meals":[{"name":"Cheese Toastie","desc":"המלך של הסבן אילבן. חובה לבקש שיחממו לכם!","price":"32–44฿"},{"name":"Spinach & Cheese Sandwich","desc":"אופציה צמחונית מעולה ועשירה.","price":"39–44฿"}],"drinks":[{"name":"Meiji Banana Milk","desc":"המשקה הכי מפורסם בטיקטוק. מתוק וקרמי.","price":"20฿"},{"name":"Coconut Water","desc":"ללא תוספת סוכר, הכי מרענן שיש.","price":"20฿"}]};
+const DEST={"phuket":{"name":"פוקט (Phuket)","subtitle":"אי גדול ומגוון מאוד – חופים, אוכל, שווקים, תצפיות, אקשן וריזורטים ברמה גבוהה.","sections":[{"h":"🗺️ אזורי לינה","c":"<ul class='guide-list'><li><b>Patong, Karon, Kata:</b> תיירותי, עמוס, חיי לילה, לוגיסטיקה קלה.</li><li><b>Bang Tao, Surin, Kamala:</b> יוקרתי, נקי, פתוח, ריזורטים איכותיים.</li><li><b>Rawai, Nai Harn, Yanui:</b> טבעי, פחות מסחרי.</li><li><b>Phuket Town:</b> שווקים, אוכל מקומי וארכיטקטורה סינית-פורטוגזית.</li></ul>"},{"h":"🏖️ חופים","c":"<ul class='guide-list'><li><b>Patong:</b> לוגיסטיקה וספורט ימי.</li><li><b>Bang Tao:</b> רצועה ארוכה ורגועה.</li><li><b>Surin:</b> שקיעה חזקה.</li><li><b>Freedom:</b> שקט ומים שקופים.</li><li><b>Nai Harn / Yanui / Kata / Kamala:</b> חופים מצוינים לשילוב משפחתי.</li></ul>"},{"h":"🍜 שווקים ואוכל","c":"<ul class='guide-list'><li>Malin Plaza, Boat Avenue, Fun Friday Market, Bang Tao Night Market, Naka Weekend Market, Rawai Seafood Market.</li></ul>"},{"h":"🎢 אטרקציות","c":"<ul class='guide-list'><li>Andamanda Water Park, Hanuman World, Three Monkeys, Similan Islands, James Bond Island, Phuket Elephant Sanctuary.</li></ul>"},{"h":"💡 טיפים תפעוליים","c":"<ul class='guide-list'><li>להשתמש ב-InDrive/Bolt, לשקול ואן יומי למשפחה של 6, לשלב חוף בבוקר ושוק/תצפית בערב.</li></ul>"}]},"krabi":{"name":"קראבי (Krabi) & קו לנטה","subtitle":"צוקי גיר, איים, טבע וקצב רגוע יותר מפוקט.","sections":[{"h":"🗺️ אזורי לינה","c":"<ul class='guide-list'><li>Ao Nang Beach Road, Noppharat Thara, Railay, Koh Lanta.</li></ul>"},{"h":"🏖️ חופים ואיים","c":"<ul class='guide-list'><li>Phra Nang Cave Beach, Railay West, Tonsai, Hong Island, 4 Islands, Relax Beach, Klong Khong.</li></ul>"},{"h":"🍜 שווקים ואוכל","c":"<ul class='guide-list'><li>Ao Nang Landmark Night Market, Krabi Town Walking Street, רוטי בננה, סאטה ופירות ים בגריל.</li></ul>"},{"h":"🎢 אטרקציות","c":"<ul class='guide-list'><li>Emerald Pool, Hot Springs, Ao Thalane Kayaks, Tiger Cave Temple.</li></ul>"},{"h":"💡 טיפים תפעוליים","c":"<ul class='guide-list'><li>לריילי מגיעים בלונגטייל בלבד. משפחה של 6 – עדיף סירה פרטית.</li></ul>"}]},"samui":{"name":"קוסמוי (Koh Samui)","subtitle":"אי נוח למשפחות עם חופים, שווקים, מסעדות ונקודות שקיעה.","sections":[{"h":"🗺️ אזורי לינה","c":"<ul class='guide-list'><li>Chaweng, Bophut/Fisherman’s Village, Lamai.</li></ul>"},{"h":"🏖️ חופים","c":"<ul class='guide-list'><li>Chaweng Beach, Silver Beach, Coral Cove, Choeng Mon, Taling Ngam.</li></ul>"},{"h":"🍜 שווקים ואוכל","c":"<ul class='guide-list'><li>Fisherman’s Village, Lamai Night Market, Tiki Box, El Gaucho.</li></ul>"},{"h":"🎢 אטרקציות","c":"<ul class='guide-list'><li>Overlap Rock, The Cocoon, Pig Island, Na Muang, Magic Garden, Coco Tam’s, Ark Bar, SEEN.</li></ul>"},{"h":"💡 טיפים תפעוליים","c":"<ul class='guide-list'><li>לסגור מחיר מראש ב-Songthaew. נהג פרטי ליום נוח למשפחה.</li></ul>"}]},"bangkok":{"name":"בנגקוק (Bangkok)","subtitle":"קניות, אוכל, שווקים, תחבורה חכמה, רופטופים וחיי לילה.","sections":[{"h":"🗺️ אזורי לינה","c":"<ul class='guide-list'><li>Siam/Ratchathewi/Pratunam, Asok/Nana/Sukhumvit, Riverside.</li></ul>"},{"h":"🛍️ קניונים ושווקים","c":"<ul class='guide-list'><li>MBK, Platinum, Icon Siam, Siam Paragon, Chatuchak, Pratunam.</li></ul>"},{"h":"🍜 אוכל ואטרקציות עירוניות","c":"<ul class='guide-list'><li>Chinatown, Jodd Fairs, Asiatique, Train Night Market Srinakarin, Lumpini Park, Bang Krachao.</li></ul>"},{"h":"🌃 רופטופים וחיי לילה","c":"<ul class='guide-list'><li>Khao San, Sukhumvit, Octave, Above Eleven, Tichuca, Brewski.</li></ul>"},{"h":"💡 טיפים תפעוליים","c":"<ul class='guide-list'><li>להתנהל לפי BTS ואזורים, לא לפי קילומטרים. להשתמש בנהר וב-BTS כדי לעקוף פקקים.</li></ul>"}]}};
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const byId={};WORDS.forEach(w=>byId[w.id]=w);
+const catName=k=>(CATS.find(c=>c.k===k)||{}).name||"";
+
+// ---------- progress (keeps the old saved data) ----------
+let stats=store.get("lior_stats",{total:0,correct:0});
+let wrong=store.get("lior_wrong_bank_v2",null);
+if(!wrong){
+  wrong={};
+  const old=store.get("lior_wrong_bank",{});
+  const key=t=>String(t||"").toLowerCase().replace(/khrap/g,"").replace(/[^a-z]/g,"");
+  Object.values(old).forEach(o=>{
+    const m=WORDS.find(w=>key(w.t)===key(o.thai));
+    if(m)wrong[m.id]={n:o.successCount||0};
+    else wrong["old:"+key(o.thai)]={n:o.successCount||0,t:o.thai,h:o.hebrew,p:o.pron||""};
+  });
+  store.set("lior_wrong_bank_v2",wrong);
+}
+const wordOf=k=>byId[k]||(wrong[k]&&wrong[k].t?{id:k,t:wrong[k].t,h:wrong[k].h,p:wrong[k].p,c:""}:null);
+let study=store.get("lior_study_bank",{});
+const saveStudy=()=>{store.set("lior_study_bank",study);updStudy()};
+const updStudy=()=>{const n=Object.keys(study).filter(k=>byId[k]).length,b=$("studyBtn");b.textContent="⭐ שינון ("+n+")";b.disabled=n===0};
+const saveWrong=()=>{store.set("lior_wrong_bank_v2",wrong);updWrong()};
+const updWrong=()=>{const n=Object.keys(wrong).length,b=$("wrongBtn");b.textContent="🧠 טעויות ("+n+")";b.disabled=n===0};
+
+// ---------- navigation ----------
+let stack=["home"];
+const show=(id,push=true)=>{document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));if(push&&stack[stack.length-1]!==id)stack.push(id);if(id==="stats")renderStats();if(id==="home"){updWrong();updStudy()}scrollTo(0,0)};
+$("backBtn").onclick=()=>{if(stack.length>1){stack.pop();show(stack[stack.length-1],false)}};
+$("homeBtn").onclick=()=>{stack=["home"];show("home",false)};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+
+// ---------- confirm dialog ----------
+const ask=(text,yes)=>{$("mText").textContent=text;$("modal").classList.add("on");$("mYes").onclick=()=>{$("modal").classList.remove("on");yes()};$("mNo").onclick=()=>$("modal").classList.remove("on")};
+
+// ---------- cards ----------
+const card=w=>'<div class="card"><div class="t">'+esc(w.t)+'</div><div class="h">'+esc(w.h)+(w.r?'<span class="chk">לבדיקה</span>':'')+'</div><div class="p">'+esc(w.p)+'</div>'+(w.n?'<div class="n">'+esc(w.n)+'</div>':'')+'</div>';
+
+
+// ---------- search (ignores niqqud) ----------
+const plain=s=>String(s||"").replace(/[\u0591-\u05C7]/g,"").replace(/[׳'"״`]/g,"").toLowerCase();
+$("search").addEventListener("input",e=>{const v=plain(e.target.value).trim();if(!v){$("results").innerHTML="";return}
+ const f=WORDS.filter(w=>plain(w.h).includes(v)||plain(w.t).includes(v)||plain(w.p).includes(v)).slice(0,12);
+ $("results").innerHTML=f.length?f.map(card).join(""):'<div class="card muted">לא נמצא</div>'});
+
+// ---------- learn ----------
+const COLORS=["#1a2a6c","#2e7d6b","#b5561c","#6a3fa0","#45526e"];
+$("catList").innerHTML=CATS.map((c,i)=>'<button class="big cat" type="button" data-cat="'+c.k+'" style="background:'+COLORS[i%5]+'"><span>'+c.icon+' '+esc(c.name)+'</span><span class="c">'+WORDS.filter(w=>w.c===c.k).length+'</span></button>').join("");
+let curCat=null;
+document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{curCat=b.dataset.cat;const c=CATS.find(x=>x.k===curCat);$("wordsTitle").textContent=c.icon+" "+c.name;$("wordList").innerHTML=WORDS.filter(w=>w.c===curCat).map(card).join("");show("words")});
+$("catQuizBtn").onclick=()=>startQuiz(WORDS.filter(w=>w.c===curCat),"קטגוריה: "+catName(curCat));
+
+// ---------- quiz ----------
+let dir="t2h";
+document.querySelectorAll("#dirSeg button").forEach(b=>b.onclick=()=>{dir=b.dataset.d;document.querySelectorAll("#dirSeg button").forEach(x=>x.classList.toggle("on",x===b))});
+$("scopeList").innerHTML='<button class="big y" type="button" data-scope="all">🎲 כל הקטגוריות</button>'+CATS.map((c,i)=>'<button class="big" type="button" data-scope="'+c.k+'" style="background:'+COLORS[i%5]+'">'+c.icon+' '+esc(c.name)+'</button>').join("");
+document.querySelectorAll("[data-scope]").forEach(b=>b.onclick=()=>{const s=b.dataset.scope;startQuiz(s==="all"?WORDS.filter(w=>w.c!=="c5"):WORDS.filter(w=>w.c===s),s==="all"?"כל הקטגוריות":catName(s))});
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let Q={pool:[],i:0,score:0,mode:"normal",label:""};
+const startQuiz=(list,label,mode="normal")=>{if(!list.length){ask("אין ביטויים למבחן.",()=>{});return}Q={pool:shuffle(list).slice(0,20),i:0,score:0,mode,label};renderQ();show("quiz")};
+$("studyBtn").onclick=()=>{const l=Object.keys(study).map(k=>byId[k]).filter(Boolean);if(!l.length)return;startQuiz(l,"שינון","study")};
+const setStar=()=>{const w=Q.pool[Q.i],b=$("starBtn");if(!w||!byId[w.id]){b.style.display="none";return}b.style.display="block";const on=!!study[w.id];
+ b.textContent=on?"★":"☆";b.setAttribute("aria-label",on?"נמצא בשינון – הקש להוצאה":"הוסף לשינון");b.setAttribute("aria-pressed",on)};
+$("starBtn").onclick=()=>{const w=Q.pool[Q.i];if(!w)return;if(study[w.id])delete study[w.id];else study[w.id]=1;saveStudy();setStar()};
+$("wrongBtn").onclick=()=>{const l=Object.keys(wrong).map(wordOf).filter(Boolean);if(!l.length)return;startQuiz(l,"תרגול טעויות","wrong")};
+const renderQ=()=>{const w=Q.pool[Q.i];const d=dir==="mix"?(Math.random()<.5?"t2h":"h2t"):dir;Q.d=d;
+ $("qMode").textContent=Q.label;$("qProg").textContent="שאלה "+(Q.i+1)+" / "+Q.pool.length;
+ const qt=$("qText");qt.textContent=d==="t2h"?w.t:w.h;const L=qt.textContent.length;qt.style.fontSize=L>34?"21px":L>20?"24px":"";qt.classList.toggle("lt",d==="t2h");
+ const field=d==="t2h"?"h":"t";const same=WORDS.filter(x=>x.c===w.c&&x[field]!==w[field]);const other=WORDS.filter(x=>x[field]!==w[field]);
+ const seen=new Set([w[field]]);const dist=[];for(const x of [...shuffle(same),...shuffle(other)]){if(dist.length===3)break;if(!seen.has(x[field])){seen.add(x[field]);dist.push(x[field])}}
+ const choices=shuffle([w[field],...dist]);
+ $("qOpts").innerHTML=choices.map((c,i)=>'<button class="opt'+(field==="t"?" lt":"")+'" type="button" data-i="'+i+'">'+esc(c)+'</button>').join("");
+ $("qFb").innerHTML="";$("nextBtn").style.display="none";setStar();
+ document.querySelectorAll("#qOpts .opt").forEach(b=>b.onclick=()=>answer(b,choices[+b.dataset.i]===w[field],w,field))};
+const answer=(btn,ok,w,field)=>{document.querySelectorAll("#qOpts .opt").forEach(b=>{b.onclick=null;if(b.textContent===w[field])b.classList.add("right")});
+ stats.total++;const key=w.id;
+ if(ok){Q.score++;stats.correct++;if(Q.mode==="wrong"&&wrong[key]){wrong[key].n=(wrong[key].n||0)+1;if(wrong[key].n>=2)delete wrong[key];saveWrong()}}
+ else{btn.classList.add("wrong");if(!(key in wrong)){wrong[key]={n:0};if(String(key).startsWith("old:"))Object.assign(wrong[key],{t:w.t,h:w.h,p:w.p})}else wrong[key].n=0;saveWrong()}
+ store.set("lior_stats",stats);
+ $("qFb").innerHTML='<div class="fb"><b>'+(ok?"✅ נכון!":"❌ לא נכון")+'</b><div class="t">'+esc(w.t)+'</div><div>'+esc(w.h)+'</div><div style="color:var(--pron);font-weight:600">'+esc(w.p)+'</div></div>';
+ const nb=$("nextBtn");nb.style.display="flex";nb.textContent=Q.i+1<Q.pool.length?"המשך":"סיום"};
+$("nextBtn").onclick=()=>{if(Q.done){$("homeBtn").click();return}Q.i++;if(Q.i<Q.pool.length){renderQ();scrollTo(0,0);return}
+ Q.done=true;$("starBtn").style.display="none";$("qProg").textContent="";$("qText").textContent="ציון: "+Q.score+" / "+Q.pool.length;$("qText").classList.remove("lt");$("qOpts").innerHTML="";$("qFb").innerHTML='<p class="muted" style="text-align:center">'+(Q.mode==="wrong"?"ביטוי יוצא ממאגר הטעויות אחרי 2 תשובות נכונות ברצף.":Q.mode==="study"?"ביטוי נשאר בשינון עד שתקיש על הכוכבית כדי להוציא אותו.":"ביטויים שטעית בהם נשמרו לתרגול טעויות.")+'</p>';
+ $("nextBtn").textContent="חזרה לבית"};
+
+// ---------- travel ----------
+document.querySelectorAll("[data-dest]").forEach(b=>b.onclick=()=>{const d=DEST[b.dataset.dest];$("destTitle").textContent=d.name;$("destSub").textContent=d.subtitle||"";
+ $("destSecs").innerHTML=d.sections.map(s=>'<details class="acc"><summary>'+esc(s.h)+'</summary><div class="in">'+s.c+'</div></details>').join("");show("dest")});
+const SEVEN_CATS=[["sweets","🍰 קינוחים ומתוקים"],["beauty","💄 קוסמטיקה וטיפוח"],["spicy","🌶️ חטיפים ומאכלים חריפים"],["meals","🧀 מאכלים מגוונים"],["drinks","🥤 משקאות מומלצים"]];
+$("sevenList").innerHTML=SEVEN_CATS.map(([k,n])=>'<details class="acc"><summary>'+n+'</summary><div class="in">'+(SEVEN[k]||[]).map(it=>'<div class="item"><div class="hd"><span class="nm">'+esc(it.name)+'</span><span class="price">~'+esc(it.price)+'</span></div><div>'+esc(it.desc)+'</div></div>').join("")+'</div></details>').join("");
+
+// ---------- stats ----------
+const renderStats=()=>{$("sTotal").textContent=stats.total;$("sPct").textContent=(stats.total?Math.round(stats.correct/stats.total*100):0)+"%";$("sWrong").textContent=Object.keys(wrong).length};
+$("resetStats").onclick=()=>ask("לאפס את הסטטיסטיקות?",()=>{stats={total:0,correct:0};store.set("lior_stats",stats);renderStats()});
+$("resetWrong").onclick=()=>ask("לאפס את מאגר הטעויות?",()=>{wrong={};saveWrong();renderStats()});
+
+updWrong();updStudy();
+if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+}
+</script>
+</body>
+</html>
