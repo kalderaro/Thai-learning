@@ -144,6 +144,17 @@ h1{font-size:clamp(30px,6vw,46px);line-height:1.1;font-weight:900}h2{font-size:2
 .shero .sprev{inset:14px 14px 118px}.shero>h2,.shero>div:not(.sprev){position:relative;z-index:2}.shero h2{margin:0;font-size:24px;line-height:1.2;text-shadow:0 2px 8px #000a}#sSub{color:var(--soft);font-weight:700}
 .plist{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:760px){.plist{grid-template-columns:1fr 1fr}}
 .plist .prod{background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid color-mix(in srgb,var(--sc) 45%,transparent);border-radius:var(--rad);padding:14px;box-shadow:0 0 14px color-mix(in srgb,var(--sc) 14%,transparent)}
+@media(max-width:759px){
+ .hero{padding:12px 0 8px}.hero h1{font-size:28px}.hero p{font-size:15px;margin-top:2px}
+ .sbox{margin-bottom:8px}.search{padding-top:12px;padding-bottom:12px}
+ .secT{margin:14px 0 8px;font-size:17px}
+ .bento.learn{grid-template-columns:1fr 1fr;gap:10px}
+ .bento{gap:10px}
+ .tile{min-height:0;padding:12px 14px}.tile .ti{font-size:24px;margin-bottom:4px}.tile .tt{font-size:17px;line-height:1.25}
+ .bento.learn .tile .td{display:none}.badges{margin-top:6px}
+ .tile.img{min-height:140px;padding:0}.tile.img .in{padding:12px 14px}
+ .wrap>section#home>.big.s{margin-top:10px}
+}
 .credits{display:none;max-width:1100px;margin:24px auto 20px;padding:0 14px;color:#475569;font-size:9px;line-height:1.5;opacity:.7}.credits b{font-weight:500}.credits a{color:inherit;text-decoration:none}.credits li{display:inline}.credits li+li::before{content:" · "}body.cred .credits{display:block}.credits ul{display:inline;direction:ltr;list-style:none}.credits a{color:var(--mute)}
 </style>
 </head>
@@ -156,7 +167,7 @@ h1{font-size:clamp(30px,6vw,46px);line-height:1.1;font-weight:900}h2{font-size:2
   <div class="sbox"><span class="ic" aria-hidden="true">🔍</span><input class="search" id="search" type="search" placeholder="חיפוש מילה – בעברית או בתעתיק" autocomplete="off" aria-label="חיפוש מילה"><button class="go" type="button" id="searchGo">חפש</button></div>
   <div id="results"></div>
   <div class="secT">לימוד</div>
-  <div class="bento">
+  <div class="bento learn">
     <button class="tile" type="button" data-go="learn" style="--ac:var(--c-learn)"><div class="ti">📚</div><div class="tt">לימוד לפי קטגוריות</div><div class="td">ביטויים בתעתיק, בעברית ובהגייה</div><div class="badges"><span class="bdg" id="nWords"></span></div></button>
     <button class="tile" type="button" data-go="quizSetup" style="--ac:var(--c-quiz)"><div class="ti">🎯</div><div class="tt">מבחן</div><div class="td">תעתיק ← עברית, עברית ← תעתיק או מעורב</div></button>
     <button class="tile" type="button" id="wrongBtn" style="--ac:var(--c-wrong)"><div class="ti">🧠</div><div class="tt">טעויות</div><div class="td">תרגול רק של מה שטעית בו</div><div class="badges"><span class="bdg" id="wrongN">0</span></div></button>
